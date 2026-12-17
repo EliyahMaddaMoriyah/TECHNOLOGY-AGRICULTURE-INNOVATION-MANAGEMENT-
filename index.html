@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAIM Agri-Chain OS</title>
+<!--TAIM_API-->
+<style>
+:root{--bg:#e3f2e8;--card:#fff;--ink:#12261a;--mute:#4f655a;--line:#bcd9c6;--g:#14532d;--g2:#1f7a45;--gl:#d2e9da;--warn:#a15c07;--bad:#a61e1e;--badbg:#fbe9e9;--warnbg:#fdf1dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0d1a12;--card:#14261a;--ink:#e6f2ea;--mute:#9db5a5;--line:#244230;--g:#6fcf97;--g2:#4fb57a;--gl:#1b3626;--warn:#e8b25a;--bad:#f08a8a;--badbg:#3a1c1c;--warnbg:#3a2d12}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:#14532d;color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:0 10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:12px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--g);border-color:var(--g2)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+h2{font-size:17px;margin:18px 0 8px}h2:first-child{margin-top:0}
+.k{font-size:26px;font-weight:700;color:var(--g)}.s{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--gl);color:var(--g)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.bar{height:10px;background:var(--gl);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--g2)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:13px}
+tr.click{cursor:pointer}tr.click:hover{background:var(--gl)}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{margin-top:14px;background:var(--g);color:var(--card);border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.msg{margin-top:10px;padding:9px 12px;border-radius:8px;font-size:14px;display:none}
+.msg.ok{display:block;background:var(--gl);color:var(--g)}.msg.err{display:block;background:var(--badbg);color:var(--bad)}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all;background:var(--bg);padding:8px;border-radius:6px}
+.pass{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.pass dl{margin:0;flex:1;min-width:220px}.pass dt{font-size:12px;color:var(--mute);margin-top:8px}.pass dd{margin:0;font-weight:600}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+.tk{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.tk .card{padding:10px 12px}
+.up{color:var(--g2)}.dn{color:var(--bad)}.src{margin-bottom:12px}
+.rng button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 12px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer;margin:0 4px 8px 0}.rng button.on{background:var(--g);color:var(--card);border-color:var(--g)}
+svg.ch{width:100%;height:auto;display:block;touch-action:none}.tip{font-size:13px;color:var(--mute);min-height:20px;margin-top:4px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.logo{height:46px;width:auto;background:#fff;border-radius:8px;padding:5px 12px}
+:root[data-theme="dark"]{--bg:#0d1a12;--card:#14261a;--ink:#e6f2ea;--mute:#9db5a5;--line:#244230;--g:#6fcf97;--g2:#4fb57a;--gl:#1b3626;--warn:#e8b25a;--bad:#f08a8a;--badbg:#3a1c1c;--warnbg:#3a2d12;color-scheme:dark}
+:root[data-theme="white"]{--bg:#fff;--line:#dde5df;--gl:#eaf3ed;color-scheme:light}
+:root[data-theme="green"]{color-scheme:light}
+.tg{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.wxt{font-size:34px;font-weight:700;color:var(--g);line-height:1}.wd{text-align:center;padding:8px;border:1px solid var(--line);border-radius:8px}
+[hidden]{display:none!important}
+#auth{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:24px 16px}
+.vb{font-size:12px;font-weight:600;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:6px}
+.chatgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:700px){.chatgrid{grid-template-columns:220px 1fr}}
+.cv{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}.cv.on{background:var(--gl);font-weight:600}
+.bub{max-width:82%;padding:7px 10px;border-radius:10px;margin:6px 0;background:var(--gl);word-break:break-word}.bub.me{margin-left:auto;background:var(--g);color:var(--card)}
+.bub .s{font-size:11px}.bub.me .s{color:var(--card);opacity:.85}
+.hl{display:flex;flex-direction:column;align-items:flex-start;gap:8px}header{align-items:flex-start}.hl .logo{height:52px}
+#who:empty{display:none}
+#mapov,#crso,#rcv,#snd,#nftv{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);overflow:auto;padding:14px}.mapbox{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpm{cursor:pointer;border-color:var(--g2)}
+.figw{overflow-x:auto}.figw svg{min-width:600px}
+.wca{display:flex;align-items:center;gap:12px;margin-bottom:10px}.wic{width:42px;height:42px;border-radius:50%;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}.nft{text-align:center}
+.nvr{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:12px ui-monospace,Consolas,monospace}
+#cal{position:fixed;inset:0;z-index:60;background:#0b1410;color:#fff;display:flex;flex-direction:column}
+#calr{flex:1;width:100%;min-height:0;object-fit:cover;background:#0b1410}
+#calp{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);width:104px;height:140px;object-fit:cover;border-radius:10px;background:#222;border:2px solid rgba(255,255,255,.35)}
+.cals{position:absolute;left:16px;top:calc(env(safe-area-inset-top,0px) + 14px)}
+.calc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(0,0,0,.4)}
+#ring{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:70;background:var(--card);border:2px solid var(--g2);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="auth" hidden><div style="max-width:420px;margin:24px auto">
+<h1 style="color:var(--g);margin:0 0 4px;font-size:24px">TAIM Agri-Chain OS</h1><p class="s" style="margin:0 0 16px">Sign in to your company’s workspace. Each company’s data is private to its own team.</p>
+<div class="card" id="lf"><h2>Log in</h2><label for="le">Email</label><input id="le" type="email" autocomplete="username"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"><button class="btn" id="lgo">Log in</button><div class="msg" id="lmsg" role="status"></div><p class="s" style="margin-top:14px">New here? <a href="#" id="gosu">Create a company account</a></p></div>
+<div class="card" id="sf" hidden><h2>Create a company account</h2>
+<label for="sco">Company name</label><input id="sco" maxlength="80">
+<label for="sty">What do you produce?</label><select id="sty"><option>Crops</option><option>Livestock</option><option>Crops and livestock</option></select>
+<label for="snm">Your full name</label><input id="snm" maxlength="80" autocomplete="name">
+<label for="sti">Your job title (optional)</label><input id="sti" maxlength="60" placeholder="e.g. farm manager">
+<label for="sem">Email</label><input id="sem" type="email" autocomplete="username">
+<label for="spw">Password (at least 10 characters)</label><input id="spw" type="password" autocomplete="new-password">
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="ssm" type="checkbox" style="width:auto">Fill my account with sample sections and students so I can explore</label>
+<button class="btn" id="sgo">Create account</button><div class="msg" id="smsg" role="status"></div><p class="s" style="margin-top:14px">Already have an account? <a href="#" id="golg">Log in</a></p></div>
+</div></div>
+<header><div class="hl"><img class="logo" src="data:image/webp;base64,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" alt="TAIM – Technology Agriculture Innovation Management" width="520" height="177"><div><h1>Agri-Chain OS <span class="vb">v15</span></h1><p id="co"></p></div></div><button class="tg" id="tg" type="button" aria-label="Change colour theme"></button><button class="tg" id="lo" type="button" hidden style="margin-left:0">Log out</button></header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="farm">Farm &amp; Agronomy</button>
+<button role="tab" aria-selected="false" data-t="chain">4-Vertical Supply Chain</button>
+<button role="tab" aria-selected="false" data-t="qr">QR Traceability</button>
+<button role="tab" aria-selected="false" data-t="acad">TAIM Academy</button>
+<button role="tab" aria-selected="false" data-t="ledger">Public Ledger</button>
+<button role="tab" aria-selected="false" data-t="wallet">Wallet</button>
+<button role="tab" aria-selected="false" data-t="chat">Team Chat <span class="pill bad" id="cbadge" hidden>0</span></button>
+<button role="tab" aria-selected="false" data-t="work">Company &amp; Work Log</button>
+</nav>
+<main>
+
+<section id="farm" class="on">
+<div class="card" id="wx" style="margin-bottom:14px">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b id="wxp">Today’s weather</b><span class="s" id="wxn"></span></div>
+<div id="wxb" style="margin-top:10px"></div>
+<div id="wxsn" class="s" hidden style="margin-top:8px">Real weather snapshots for: <button class="btn snp" data-k="molemole" style="margin:0 6px 0 0;padding:4px 10px">Molemole</button><button class="btn snp" data-k="pretoria" style="margin:0;padding:4px 10px">Pretoria</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><input id="wxq" placeholder="Search a town or city" aria-label="Search a town or city" style="flex:1;min-width:160px"><button class="btn" id="wxs" style="margin:0">Search</button><button class="btn" id="wxl" style="margin:0">Use my location</button><button class="btn" id="wxsh" style="margin:0;background:var(--g2)">Share weather</button></div>
+<div class="msg" id="wxm" role="status"></div></div>
+<div class="grid" id="kpis"></div>
+<h2>Active hemp plots</h2>
+<div class="card scroll"><table id="plots"></table></div>
+<div class="two">
+<div>
+<h2>Soil health</h2>
+<div class="card" id="soil"></div>
+</div>
+<div>
+<h2>Log a new harvest batch</h2>
+<div class="card">
+<label for="fp">Plot</label><select id="fp"></select>
+<label for="fc">Cultivar</label><select id="fc"><option>Fedora 17</option><option>Futura 75</option><option>Santhica 27</option><option>Felina 32</option></select>
+<label for="fw">Raw biomass (kg)</label><input id="fw" type="number" min="1" step="0.1" inputmode="decimal">
+<label for="ft">Lab THC test (%)</label><input id="ft" type="number" min="0" max="5" step="0.001" inputmode="decimal">
+<label for="hb">Harvested by (full name)</label><input id="hb" maxlength="80" autocomplete="name">
+<label for="tb">Tested by (full name)</label><input id="tb" maxlength="80">
+<button class="btn" id="fsave">Save batch</button>
+<div class="msg" id="fmsg" role="status"></div>
+</div></div></div>
+<p class="note">Compliance rule: batches testing above 0.200% THC are blocked from processing and flagged for the compliance vault.</p>
+</section>
+
+<section id="chain">
+<div class="grid" id="vcards"></div>
+<h2>Where each batch goes</h2>
+<div class="card scroll"><table id="route"></table></div>
+<p class="note">Routing model: bast fibre ≈ 30% of raw biomass (split between Clothes &amp; Industrial Fibre), hurd ≈ 55% (split between Pages &amp; Hempcrete), remainder is dust and foliage. Ratios are editable assumptions, not measured yields.</p>
+</section>
+
+<section id="qr">
+<h2>Batch lookup</h2>
+<div class="card scroll"><table id="blist"></table></div>
+<h2>Digital passport</h2>
+<div class="card" id="passport"><span class="s">Select a batch above to view its passport.</span></div>
+</section>
+
+<section id="acad">
+<div class="grid" id="akpi"></div>
+<h2>Courses: growing outdoor hemp</h2>
+<div class="msg ok" style="display:block;margin-bottom:10px">General training material, not legal or agronomic advice. Confirm permits, seed rates and dates with the regulator and a local agronomist.</div>
+<div class="grid" id="crsl"></div>
+<h2>Class of 2026 scholarship students</h2>
+<div class="card scroll"><table id="stu"></table></div>
+<p class="note">Student names and progress are sample data. Credentials are issued once all four modules reach 100%.</p>
+</section>
+
+<section id="ledger">
+<span class="pill src" id="src"></span>
+<div class="tk" id="tick"></div>
+<h2>Cumulative biomass logged</h2>
+<div class="card"><div class="rng" id="rng"><button data-r="30">1M</button><button data-r="60">2M</button><button data-r="0" class="on">All</button></div><svg class="ch" id="c1" viewBox="0 0 700 220" role="img" aria-label="Cumulative biomass chart"></svg><div class="tip" id="tip1"></div></div>
+<h2>THC result per batch against the 0.200% limit</h2>
+<div class="card"><svg class="ch" id="c2" viewBox="0 0 700 180" role="img" aria-label="THC per batch chart"></svg></div>
+<h2>Ledger blocks</h2>
+<div class="card"><button class="btn" id="vfy" style="margin:0 8px 10px 0">Verify chain</button><button class="btn" id="tmp" style="margin:0 0 10px;background:var(--bad)">Simulate tampering</button>
+<div class="msg" id="vmsg" role="status" style="margin:0 0 10px"></div>
+<div class="scroll"><table id="blocks"></table></div>
+<div class="hash" id="bdet" style="white-space:pre-wrap;margin-top:10px">Select a block to see its full hash and record.</div></div>
+<p class="note">Every harvest batch becomes a block. Each block holds the SHA-256 hash of the one before it, so changing any past record breaks every later block. Anyone can press Verify chain to check this for themselves.</p>
+<h2>Where your data lives: hybrid design</h2>
+<div class="two"><div class="card"><b>Private, in TAIM's secure database</b><ul style="margin:8px 0 0;padding-left:20px"><li>Names of workers, harvesters and testers</li><li>Section names and GPS locations</li><li>Weights, THC readings and work log</li><li>Company details, team accounts and chat</li></ul><div class="s" style="margin-top:8px">Only logged-in people in your own company can see these.</div></div>
+<div class="card"><b>Public proof, anchored on a blockchain</b><ul style="margin:8px 0 0;padding-left:20px"><li>The batch code</li><li>The batch's ledger fingerprint (hash)</li><li>The passport NFT or asset number</li><li>The network transaction ID and time</li></ul><div class="s" style="margin-top:8px">Anyone can check that a record exists and was not changed, without seeing the private details.</div></div></div>
+<p class="note">Personal details are never put on a blockchain, because nothing there can be changed or deleted. Keeping them in the private database lets you correct or remove them when the law requires it, while the fingerprints still prove the batch records are genuine.</p>
+</section>
+<div id="nftv" hidden role="dialog" aria-modal="true" aria-label="NFT viewer"><div class="mapbox" style="max-width:520px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="nvt"></b><button class="btn" id="nvx" style="margin:0">Close</button></div>
+<div id="nva" style="margin:12px auto;max-width:400px"></div><div id="nvi"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="nvc" style="margin:0">Copy fingerprint</button><button class="btn" id="nvd" style="margin:0;background:var(--g2)">Save artwork</button><button class="btn" id="nvs" style="margin:0;background:var(--g2)">Share</button><button class="btn" id="nvp" hidden style="margin:0">Publish artwork for wallets</button></div><div class="s" id="nvpn" style="margin-top:6px"></div>
+<div class="msg" id="nvm" role="status"></div>
+<p class="note">The picture is drawn from the batch's ledger fingerprint, so anyone with the fingerprint can recreate it, and it contains no private details. The blockchain holds only a link to it. When the app runs on its server, the server hosts the picture and data at that link so wallets can show it, and it stays online only as long as the server does. In the demo nothing is hosted.</p></div></div>
+<div id="cal" hidden role="dialog" aria-modal="true" aria-label="Call"><video id="calr" autoplay playsinline></video><video id="calp" autoplay playsinline muted></video><div class="cals"><div id="calt" style="font-size:20px;font-weight:700"></div><div id="calk" style="opacity:.8"></div></div><div class="calc"><button class="btn" id="calm">Mute</button><button class="btn" id="calv">Camera off</button><button class="btn" id="cale" style="background:var(--bad)">End call</button></div></div>
+<div id="ring" hidden role="alertdialog" aria-label="Incoming call"><b id="ringt"></b><span><button class="btn" id="ringa" style="margin:0 6px 0 0">Accept</button><button class="btn" id="ringd" style="margin:0;background:var(--bad)">Decline</button></span></div>
+<div id="snd" hidden role="dialog" aria-modal="true" aria-label="Send NFT"><div class="mapbox" style="max-width:460px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="snt"></b><button class="btn" id="snx" style="margin:0">Cancel</button></div>
+<label for="sna" style="margin-top:12px">Recipient address</label><input id="sna" maxlength="100" autocomplete="off"><div class="s" id="snh" style="margin-top:6px"></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="snc" type="checkbox" style="width:auto">I checked the address. A send cannot be undone.</label>
+<button class="btn" id="snb">Send NFT</button><div class="msg" id="snm" role="status"></div>
+<p class="note">A passport NFT is a certificate for one batch. Sending it to a buyer lets them show it to others. Keep personal details off it, and take advice before selling or promising returns with any token.</p></div></div>
+<div id="rcv" hidden role="dialog" aria-modal="true" aria-label="Receive"><div class="mapbox" style="max-width:420px;text-align:center"><div style="display:flex;justify-content:space-between;align-items:center"><b id="rct"></b><button class="btn" id="rcx" style="margin:0">Close</button></div><div id="rcq" style="margin:14px 0"></div><div class="hash" id="rca"></div><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn" id="rcc" style="margin:0">Copy address</button><button class="btn" id="rcs" style="margin:0;background:var(--g2)">Share</button></div><div class="msg" id="rcm" role="status"></div><p class="note" id="rcw"></p></div></div>
+<div id="crso" hidden role="dialog" aria-modal="true" aria-label="Course lesson"><div class="mapbox">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><b id="crst"></b><button class="btn" id="crsc" style="margin:0">Close</button></div>
+<div id="crsn"></div><div id="crsb"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="crsp" style="margin:0">Previous</button><button class="btn" id="crsd" style="margin:0;background:var(--g2)">Mark lesson complete</button><button class="btn" id="crsx" style="margin:0">Next</button></div></div></div>
+<div id="mapov" hidden role="dialog" aria-modal="true" aria-label="Map of cultivated areas"><div class="mapbox">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Cultivated areas</b><button class="btn" id="mapx" style="margin:0">Close</button></div>
+<div class="two" style="margin:10px 0"><div><label for="mapm">Heat zones show</label><select id="mapm"><option value="y">Harvest yield (kg per hectare)</option><option value="t">THC level</option></select></div><div><label for="mapc">Location</label><select id="mapc"></select></div></div>
+<svg id="mapsv" class="ch" viewBox="0 0 700 420" role="img" aria-label="Map of sections with heat zones"></svg>
+<div id="mapleg" style="margin:8px 0"></div><div class="scroll"><table id="mapt"></table></div>
+<p class="note">Sections are drawn to scale from their saved coordinates (the sample coordinates are approximate). Colours come from recorded harvests and show each whole section, not differences inside it. Tap Open in Maps for satellite pictures. A true in-field heat map needs GPS points from harvest crews or drone images.</p></div></div>
+<section id="chat">
+<div class="msg ok" id="cdemo" hidden style="margin:0 0 12px">Demo chat: these messages stay on this phone. In the connected version you message your real teammates.</div>
+<div class="chatgrid"><div class="card"><b>Conversations</b><div id="clist" style="margin-top:8px"></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b id="chead">Whole team</b><span id="chcall" hidden><button class="btn calb" data-k="audio" style="margin:0 6px 0 0;padding:5px 12px">Voice call</button><button class="btn calb" data-k="video" style="margin:0;padding:5px 12px">Video call</button></span></div><div id="cmsgs" style="height:320px;overflow:auto;margin:8px 0"></div>
+<div style="display:flex;gap:8px"><input id="cin" maxlength="1000" placeholder="Type a message" aria-label="Message"><button class="btn" id="csend" style="margin:0">Send</button></div><div class="msg" id="cerr" role="status"></div></div></div>
+<h2>Call by code (works with any phone)</h2>
+<div class="card"><div class="s">Make a free call straight between two phones, with no server. You swap two short codes (for example on WhatsApp), and both people must be online at the same time. The sound and picture go directly from phone to phone.</div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="cck" aria-label="Call type" style="width:auto"><option value="audio">Voice call</option><option value="video">Video call</option></select><button class="btn" id="ccs" style="margin:0">Start a call</button><button class="btn" id="ccj" style="margin:0;background:var(--g2)">Join a call</button></div>
+<div id="ccb" hidden style="margin-top:12px"><div class="s" id="cct"></div>
+<div id="ccow" hidden style="margin-top:8px"><label for="cco">Your code</label><textarea id="cco" rows="4" readonly></textarea><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="ccc" style="margin:0">Copy code</button><button class="btn" id="ccsh" style="margin:0;background:var(--g2)">Share code</button></div></div>
+<div id="ccin" hidden style="margin-top:8px"><label for="cci" id="ccil"></label><textarea id="cci" rows="4"></textarea><button class="btn" id="ccgo">Connect</button></div>
+<div class="msg" id="ccm" role="status"></div></div>
+<p class="note">Calls are encrypted between the two phones. A call needs a secure web address (https) and permission to use the microphone and camera, so it may not work inside a preview window. Some mobile networks block direct connections and need a relay server. Phone numbers and contacts are not used, only the codes you share.</p></div>
+<p class="note">Messages go through your company’s server and can only be read by people in your company. They are not end-to-end encrypted, so do not share passwords or private keys here. To add someone from your phone’s contacts, open Company &amp; Work Log, then Your team, then Pick from phone contacts.</p>
+</section>
+<section id="wallet">
+<div class="msg ok" style="display:block;margin-bottom:12px"><b>Watch-only wallet.</b> Your coins and NFTs stay in your own wallet apps. This screen shows the balances and NFTs for the addresses you add, and lets you receive. To send, use your own wallet app (for example HashPack for Hedera, Pera for Algorand, Phantom for Solana and ZARU, or any Bitcoin wallet). Never type a seed phrase or private key into this app.</div>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><div class="s">Total value in South African rand</div><div class="k" id="wltot">–</div><div class="s" id="wlnote"></div></div><div><select id="wlnet" aria-label="Network"><option value="main">Real networks</option><option value="test">Test networks</option></select><button class="btn" id="wlref" style="margin:8px 0 0">Refresh</button></div></div></div>
+<h2>Assets</h2><div id="wlassets"></div>
+<h2>NFTs</h2><div class="grid" id="wlnfts"></div><div class="s" id="wlnftn"></div>
+<h2>My addresses</h2>
+<div class="card"><div class="two"><div><label for="wlb">Bitcoin address</label><input id="wlb" maxlength="100" autocomplete="off" placeholder="bc1…"></div><div><label for="wlh">Hedera account ID</label><input id="wlh" maxlength="20" autocomplete="off" placeholder="0.0.123456"></div><div><label for="wla">Algorand address</label><input id="wla" maxlength="58" autocomplete="off"></div><div><label for="wls">Solana address (for ZARU)</label><input id="wls" maxlength="44" autocomplete="off"></div><div><label for="wlm">ZARU token address</label><input id="wlm" maxlength="44" autocomplete="off" placeholder="copy from ZARU's official site"></div><div><label for="wlr">Rand cash balance (R)</label><input id="wlr" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+<button class="btn" id="wlsv">Save addresses</button> <button class="btn" id="wlcl" style="background:var(--bad)">Remove all</button><div class="msg" id="wlmsg" role="status"></div>
+<p class="note">Addresses are public, but they are saved only on this device. ZARU is the rand-pegged stablecoin issued by BlockTower South Africa; reports say it runs on Solana (it has also been announced on Circle's Arc network), and retail access is being phased in. Always copy the token address from the official ZARU site or your exchange, never from a message. The rand cash figure is typed in by you; this app is not connected to any bank.</p></div>
+</section>
+<section id="work">
+<h2>Your company</h2>
+<div class="card"><div class="two"><div><label for="cn">Company name</label><input id="cn" maxlength="80"></div>
+<div><label for="ct">What do you produce?</label><select id="ct"><option>Crops</option><option>Livestock</option><option>Crops and livestock</option></select></div></div>
+<button class="btn" id="csave">Save company</button><div class="msg" id="cmsg" role="status"></div></div>
+<div id="clrw" hidden><button class="btn" id="clr" style="background:var(--bad)">Clear data saved on this phone</button><div class="note">Removes the harvests, work entries and company name saved in this browser.</div></div>
+<div id="secwrap" hidden><h2>Add a section</h2>
+<div class="card"><div class="two"><div><label for="sc">Section name</label><input id="sc" maxlength="40" placeholder="e.g. North Field, Camp 4"></div>
+<div><label for="sh">Size (hectares)</label><input id="sh" type="number" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="sk">What it produces</label><input id="sk" maxlength="60" placeholder="e.g. Fedora 17 hemp, dairy cattle"></div>
+<div><label for="sg">Stage</label><select id="sg"><option>Active</option><option>Seedling</option><option>Vegetative</option><option>Flowering</option><option>Harvest ready</option><option>Resting</option></select></div></div>
+<div class="two" style="margin-top:6px"><div><label for="sla">Latitude (optional)</label><input id="sla" type="number" step="any" inputmode="decimal" placeholder="-23.3700"></div><div><label for="slo">Longitude (optional)</label><input id="slo" type="number" step="any" inputmode="decimal" placeholder="29.3400"></div></div><button class="btn" id="sgps" type="button" style="margin-right:8px;background:var(--g2)">Use my current location</button><button class="btn" id="scs">Add section</button><div class="msg" id="scm" role="status"></div></div></div>
+<div id="teamwrap" hidden><h2>Your team</h2>
+<div class="card"><div class="scroll"><table id="tmt"></table></div>
+<div class="two" style="margin-top:12px"><div><label for="tn">Full name</label><input id="tn" maxlength="80"></div><div><label for="te">Email</label><input id="te" type="email" maxlength="200"></div><div><label for="tt">Job title (optional)</label><input id="tt" maxlength="60"></div><div><label for="tp">Temporary password (10+ characters)</label><input id="tp" type="password" autocomplete="new-password" maxlength="200"></div></div>
+<button class="btn" id="tpick" type="button" style="margin-right:8px">Pick from phone contacts</button><button class="btn" id="tadd">Add team member</button><div class="msg" id="tmm" role="status"></div></div></div>
+<div id="pwwrap" hidden><h2>My account</h2><div class="card"><div class="s" id="who2" style="margin-bottom:10px"></div><div class="two"><div><label for="pc">Current password</label><input id="pc" type="password" autocomplete="current-password"></div><div><label for="pn">New password (10+ characters)</label><input id="pn" type="password" autocomplete="new-password"></div></div><button class="btn" id="pch">Change password</button><div class="msg" id="pcm" role="status"></div></div></div>
+<h2>Record work</h2>
+<div class="card"><div class="two"><div><label for="wn">Your full name</label><input id="wn" maxlength="80" autocomplete="name"></div>
+<div><label for="ws">Section</label><input id="ws" list="secs" maxlength="60" placeholder="e.g. LIMP-MOLE-01, Camp 4, Dairy pen 2"><datalist id="secs"></datalist></div>
+<div><label for="wa">Activity</label><select id="wa"></select></div>
+<div><label for="wo">Notes (optional)</label><input id="wo" maxlength="200"></div></div>
+<button class="btn" id="wsave">Save work entry</button><div class="msg" id="wmsg" role="status"></div></div>
+<h2>Who did what, where and when</h2>
+<div class="card"><div class="two" style="margin-bottom:10px"><div><label for="fsec">Section</label><select id="fsec"></select></div><div><label for="fper">Person</label><select id="fper"></select></div></div>
+<div class="s" id="wcount"></div><div class="scroll"><table id="wtab"></table></div></div>
+<p class="note">Each entry records the person, section, activity, day and time. Harvests and lab tests logged on the Farm tab appear here automatically and are also written into the public ledger. Times show in your device time zone. In the database version the server records the time, so it cannot be changed from a phone.</p>
+</section>
+</main>
+<footer style="text-align:center;padding:18px 16px 24px;font-size:13px;color:var(--mute)">TAIM Agri-Chain OS · Invented by <b style="color:var(--ink)">Matome Masipa</b> · Version 15</footer>
+<script>
+// ---------- data (sample) ----------
+var plots=[
+{code:"LIMP-MOLE-01",ha:12,cult:"Fedora 17",stage:"Harvest ready",thc:0.14,moist:62,n:78,ph:6.4,om:3.1,lat:-23.3700,lon:29.3400},
+{code:"LIMP-MOLE-02",ha:8.5,cult:"Futura 75",stage:"Vegetative",thc:0.17,moist:55,n:70,ph:6.8,om:2.7,lat:-23.3700,lon:29.3450},
+{code:"LIMP-MOLE-03",ha:15,cult:"Santhica 27",stage:"Flowering",thc:0.19,moist:48,n:64,ph:6.1,om:2.4,lat:-23.3745,lon:29.3425},
+{code:"GAUT-PTA-01",ha:3,cult:"Felina 32",stage:"Seedling",thc:0.11,moist:70,n:82,ph:6.6,om:3.4,lat:-25.7479,lon:28.2293}];
+var batches=[],ledger=[],R=0,bak=null;
+var students=[
+{n:"Thabo M.",s:"Agronomy",m:[100,90,80,70]},{n:"Lerato K.",s:"Lab analysis",m:[100,100,90,85]},
+{n:"Nomsa D.",s:"Decortication",m:[90,80,100,75]},{n:"Kagiso P.",s:"Agri-tech software",m:[100,100,100,100]},
+{n:"Palesa R.",s:"Agronomy",m:[85,70,60,50]},{n:"Sipho N.",s:"Lab analysis",m:[100,100,100,95]}];
+var mods=["Agronomy","Lab analysis","Decortication machinery","Digital agri-tech"];
+var V=[["Clothes &amp; Textiles","bast",.5,"textile mill"],["Industrial Fibre","bast",.5,"composites"],["Paper &amp; Pages","hurd",.5,"pulp &amp; packaging"],["Hempcrete","hurd",.5,"construction"]];
+var stock={},ratio={bast:.30,hurd:.55};
+var cap={"Clothes &amp; Textiles":15000,"Industrial Fibre":15000,"Paper &amp; Pages":30000,"Hempcrete":30000};
+var sel=null;
+function $(i){return document.getElementById(i)}
+function fmt(n){return Math.round(n).toLocaleString("en-ZA")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function ok(b){return b.thc<=0.2}
+// ---------- hashing (demo only) ----------
+function hash(str){var h=[],a=5381,b=52711,i,k;for(k=0;k<8;k++){a=(a*33+k)^0;for(i=0;i<str.length;i++){a=((a<<5)+a)^str.charCodeAt(i);b=((b<<5)+b+a)|0}h.push(("00000000"+((a^b)>>>0).toString(16)).slice(-8))}return h.join("")}
+function tx(b){return "0.0."+(Math.abs(parseInt(hash(b.id).slice(0,6),16))%900000+100000)+"@"+(1790000000+parseInt(hash(b.id).slice(6,12),16)%9999999)+".000000000"}
+// ---------- render ----------
+function stockCalc(){V.forEach(function(v){stock[v[0]]=0});batches.forEach(function(b){if(!ok(b))return;V.forEach(function(v){stock[v[0]]+=b.kg*ratio[v[1]]*v[2]})})}
+function pill(t,c){return '<span class="pill '+(c||"")+'">'+t+'</span>'}
+function thcPill(t){return t<=0.2?(t>0.18?pill(t.toFixed(3)+"% · near limit","warn"):pill(t.toFixed(3)+"% · compliant")):pill(t.toFixed(3)+"% · over limit","bad")}
+function renderFarm(){
+ var ha=0;plots.forEach(function(p){ha+=p.ha});var kg=0,c=0;batches.forEach(function(b){kg+=b.kg;if(ok(b))c++});
+ $("kpis").innerHTML=[[ha+" ha","Under cultivation"],[plots.length,"Active plots"],[fmt(kg)+" kg","Raw biomass logged"],[c+" / "+batches.length,"Batches THC-compliant"]].map(function(k,i){return '<div class="card'+(i===0?' kpm" tabindex="0" role="button" aria-label="Open the map of cultivated areas" data-map="1':'')+'"><div class="k">'+k[0]+'</div><div class="s">'+k[1]+(i===0?' · tap for map':'')+'</div></div>'}).join("");
+ $("plots").innerHTML='<tr><th>Plot</th><th>Cultivar</th><th>Area</th><th>Stage</th><th>Field THC</th></tr>'+plots.map(function(p){return '<tr><td>'+esc(p.code)+'</td><td>'+esc(p.cult)+'</td><td>'+p.ha+' ha</td><td>'+esc(p.stage)+'</td><td>'+(p.thc==null?"–":thcPill(p.thc))+'</td></tr>'}).join("");
+ $("soil").innerHTML=plots.map(function(p){return '<div style="margin-bottom:10px"><b>'+esc(p.code)+'</b>'+(p.moist==null?' <span class="s">No soil readings yet</span>':' <span class="s">pH '+p.ph+' · organic matter '+p.om+'%</span><div class="s">Soil moisture '+p.moist+'%</div><div class="bar"><i style="width:'+p.moist+'%"></i></div><div class="s">Nitrogen index '+p.n+'/100</div><div class="bar"><i style="width:'+p.n+'%"></i></div>')+'</div>'}).join("")||'<span class="s">Add a section on the Company & Work Log tab to start.</span>';
+ $("fp").innerHTML=plots.map(function(p){return '<option>'+esc(p.code)+'</option>'}).join("");
+}
+function renderChain(){
+ stockCalc();
+ $("vcards").innerHTML=V.map(function(v){var s=stock[v[0]],m=cap[v[0]],pc=Math.min(100,s/m*100);return '<div class="card"><b>'+v[0]+'</b><div class="k">'+fmt(s)+' kg</div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="s">'+Math.round(pc)+'% of warehouse capacity · buyer: '+v[3]+'</div></div>'}).join("");
+ $("route").innerHTML='<tr><th>Batch</th><th>Status</th><th>Bast fibre</th><th>Hurd / shiv</th><th>Dust &amp; foliage</th></tr>'+batches.map(function(b){var g=ok(b);return '<tr><td>'+b.id+'</td><td>'+(g?pill("Released"):pill("Held — THC","bad"))+'</td><td>'+(g?fmt(b.kg*ratio.bast)+" kg":"–")+'</td><td>'+(g?fmt(b.kg*ratio.hurd)+" kg":"–")+'</td><td>'+(g?fmt(b.kg*(1-ratio.bast-ratio.hurd))+" kg":"–")+'</td></tr>'}).join("");
+}
+function renderQR(){
+ $("blist").innerHTML='<tr><th>Batch ID</th><th>Plot</th><th>Harvested</th><th>Biomass</th><th>THC</th><th>Token</th></tr>'+batches.map(function(b){return '<tr class="click" tabindex="0" data-id="'+b.id+'"><td>'+b.id+'</td><td>'+esc(b.plot)+'</td><td>'+b.harv+'</td><td>'+fmt(b.kg)+' kg</td><td>'+thcPill(b.thc)+'</td><td>'+tsum(b)+'</td></tr>'}).join("");
+ var b=batches.filter(function(x){return x.id===sel})[0];if(!b)return;
+ var blk=ledger.filter(function(e){return e.batch===b.id})[0],h=blk?blk.hash:hash(b.id),g=ok(b);
+ $("passport").innerHTML='<div class="pass">'+qrSvg(b.id+"|"+h.slice(0,32),190)+'<dl><dt>Batch passport</dt><dd>'+b.id+' '+(g?pill("Verified"):pill("Failed compliance","bad"))+'</dd><dt>Farm origin</dt><dd>'+esc(b.plot)+', '+esc(company.name)+'</dd><dt>Cultivar</dt><dd>'+esc(b.cult)+'</dd><dt>Planted → harvested</dt><dd>'+b.plant+' → '+b.harv+'</dd><dt>Raw biomass</dt><dd>'+fmt(b.kg)+' kg</dd><dt>THC test</dt><dd>'+b.thc.toFixed(3)+'% (limit 0.200%)</dd><dt>Harvested by</dt><dd>'+esc(b.by||'–')+'</dd><dt>Tested by</dt><dd>'+esc(b.tby||'–')+'</dd></dl></div><div class="s" style="margin-top:10px">Ledger record</div><div class="hash">Block #'+(blk?ledger.indexOf(blk)+1:"–")+' · SHA-256: '+h+'</div><p class="note">This hash is checked on the Public Ledger tab.</p><div style="margin-top:10px"><button class="btn bsh" data-id="'+b.id+'" style="margin:0">Share this batch</button><div class="msg" id="shm" role="status"></div></div><div class="s" style="margin-top:10px">Passport token (Hedera NFT)</div><div id="tkb" style="margin-top:6px">'+tokHtml(b)+'</div>'}
+function renderAcad(){
+ var rd=0,tot=0;students.forEach(function(s){var a=s.m.reduce(function(x,y){return x+y},0)/4;s.avg=a;tot+=a;if(a>=100)rd++});
+ $("akpi").innerHTML=[[students.length,"Scholarship students"],[Math.round(tot/(students.length||1))+"%","Average completion"],[rd,"Ready to graduate"]].map(function(k){return '<div class="card"><div class="k">'+k[0]+'</div><div class="s">'+k[1]+'</div></div>'}).join("");
+ $("stu").innerHTML='<tr><th>Student</th><th>Specialisation</th>'+mods.map(function(m){return '<th>'+m+'</th>'}).join("")+'<th>Status</th></tr>'+students.map(function(s){return '<tr><td>'+s.n+'</td><td>'+s.s+'</td>'+s.m.map(function(v){return '<td style="min-width:90px"><div class="bar"><i style="width:'+v+'%"></i></div><span class="s">'+v+'%</span></td>'}).join("")+'<td>'+(s.avg>=100?pill("Graduation ready"):s.avg>=80?pill("On track","warn"):pill("Needs support","bad"))+'</td></tr>'}).join("")}
+// ---------- events ----------
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){document.querySelectorAll("nav button").forEach(function(x){x.setAttribute("aria-selected",x===b)});document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===b.dataset.t)});window.scrollTo(0,0)}});
+$("blist").addEventListener("click",pick);$("blist").addEventListener("keydown",function(e){if(e.key==="Enter")pick(e)});
+function pick(e){var r=e.target.closest("tr[data-id]");if(!r)return;sel=r.dataset.id;renderQR();$("passport").scrollIntoView({behavior:"smooth",block:"nearest"})}
+$("fsave").onclick=async function(){
+ var kg=parseFloat($("fw").value),t=parseFloat($("ft").value),m=$("fmsg");
+ if(!(kg>0)||isNaN(t)||t<0){m.className="msg err";m.textContent="Enter biomass in kg and the lab THC result (for example 0.150).";return}
+ var hb=$("hb").value.trim(),tb=$("tb").value.trim();
+ if(!$("fp").value){m.className="msg err";m.textContent="Add a section first (Company & Work Log tab).";return}
+ if(!hb||!tb){m.className="msg err";m.textContent="Enter the full names of the person who harvested and the person who tested.";return}
+ var id="TAIM-B-"+("0000"+(batches.length+1)).slice(-4),pc=$("fp").value,d=new Date().toISOString().slice(0,10);
+ var nb={id:id,plot:pc,cult:$("fc").value,plant:d,harv:d,thc:t,kg:kg,by:hb,tby:tb,ts:new Date().toISOString().replace(/\.\d+Z$/,"Z")};
+ if(API){try{var rr=await api("/api/batches","POST",{plot:pc,cult:nb.cult,kg:kg,thc:t,by:hb,tby:tb});if(!rr.ok)throw 0;await load();id=batches[batches.length-1].id}catch(x){m.className="msg err";m.textContent="Could not save to the database. Check that the API is running.";return}}else{nb.co=company.name;batches.push(nb);await addBlock(nb);logHarvest(nb);sv("batches",batches.filter(function(x){return !x.seed}))}
+ sel=id;$("fw").value="";$("ft").value="";
+ m.className="msg "+(t<=0.2?"ok":"err");
+ m.textContent=t<=0.2?"Saved "+id+". It is released to processing and has a QR passport.":"Saved "+id+" but held: THC "+t.toFixed(3)+"% is above the 0.200% limit.";
+ renderAll()};
+function renderAll(){renderFarm();renderChain();renderQR();renderAcad();renderLedger();renderWork()}
+var API=(new URLSearchParams(location.search).get("api")||window.TAIM_API||"").replace(/\/$/,""),src="Demo data in your browser (no database connected)",P1=[],company={name:"TAIM Demo Farm",type:"Crops"},work=[],WXC=null,CID=new URLSearchParams(location.search).get("company")||"1";
+function seed(){var cu=["Fedora 17","Futura 75","Santhica 27"],base=Date.UTC(2026,8,14),wk=["Thabo M.","Nomsa D.","Kagiso P.","M. Masipa"],tk=["Lerato K.","Sipho N.","M. Masipa"];
+ for(var i=0;i<12;i++){var h=new Date(base+i*6*864e5),pl=i%3;batches.push({id:"TAIM-B-"+("0000"+(i+1)).slice(-4),plot:plots[pl].code,cult:cu[pl],plant:new Date(h-106*864e5).toISOString().slice(0,10),harv:h.toISOString().slice(0,10),thc:i==7?0.214:+(0.118+((i*37)%70)/1000).toFixed(3),kg:2800+((i*937)%2900),by:wk[i%4],tby:tk[i%3],co:"TAIM Demo Farm",seed:1,ts:h.toISOString().slice(0,10)+"T08:00:00Z"})}}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+async function addBlock(b){var prev=ledger.length?ledger[ledger.length-1].hash:"0".repeat(64),p=JSON.stringify({type:"HARVEST",batch:b.id,plot:b.plot,cult:b.cult,kg:b.kg,thc:b.thc,harvested_by:b.by,tested_by:b.tby,company:b.co||company.name,ts:b.ts,prev:prev});ledger.push({type:"HARVEST",batch:b.id,ts:b.ts,payload:p,prev:prev,hash:await sha(p)})}
+async function load(){var r=await api("/api/state");if(!r.ok)throw 0;var d=await r.json();plots=d.plots;batches=d.batches;students=d.students;ledger=d.ledger;company=d.company;work=d.work;tok={};CHAINS=d.chains||CHAINS;(d.tokens||[]).forEach(function(t){tok[tkey(t.id,t.chain)]=t});src="PostgreSQL database via "+API;renderAll()}
+function chart1(){
+ var pts=[],c=0,W=700,H=220,L=48,B=24,T=10,i;
+ ledger.forEach(function(e){var p=JSON.parse(e.payload);if(p.type==="HARVEST"){c+=p.kg;pts.push({t:Date.parse(e.ts),v:c,id:p.batch})}});
+ if(R&&pts.length){var cut=pts[pts.length-1].t-R*864e5;pts=pts.filter(function(p){return p.t>=cut})}
+ var n=pts.length;P1=[];if(!n){$("c1").innerHTML="";return}
+ var t0=pts[0].t,t1=pts[n-1].t,mx=pts[n-1].v;if(t1===t0)t1=t0+864e5;
+ function X(t){return L+(t-t0)/(t1-t0)*(W-L-10)}function Y(v){return T+(1-v/mx)*(H-T-B)}
+ var d="",g="";
+ pts.forEach(function(p,k){p.x=X(p.t);p.y=Y(p.v);p.d=new Date(p.t).toISOString().slice(0,10);d+=(k?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)});
+ for(i=0;i<=4;i++){var y=Y(mx*i/4);g+='<line x1="'+L+'" x2="'+(W-10)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" style="fill:var(--mute)">'+(mx*i/4/1000).toFixed(1)+' t</text>'}
+ g+='<text x="'+L+'" y="'+(H-6)+'" font-size="11" style="fill:var(--mute)">'+pts[0].d+'</text><text x="'+(W-10)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" style="fill:var(--mute)">'+pts[n-1].d+'</text>';
+ $("c1").innerHTML=g+'<path d="'+d+'L'+X(t1)+' '+Y(0)+'L'+X(t0)+' '+Y(0)+'Z" style="fill:var(--gl)"/><path d="'+d+'" style="fill:none;stroke:var(--g2);stroke-width:2.5"/><line id="mk" y1="'+T+'" y2="'+(H-B)+'" style="stroke:var(--mute);opacity:0"/><circle id="mc" r="5" style="fill:var(--g);opacity:0"/>';
+ P1=pts;$("tip1").textContent="Hover or touch the chart to inspect a block."}
+function chart2(){var W=700,H=180,L=48,B=22,T=8,mx=0.25,n=batches.length,bw=(W-L-8)/Math.max(n,1),s="";
+ function Y(v){return T+(1-v/mx)*(H-T-B)}
+ [0,.05,.1,.15,.2,.25].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" style="stroke:var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" style="fill:var(--mute)">'+v.toFixed(2)+'%</text>'});
+ batches.forEach(function(b,i){var y=Y(Math.min(b.thc,mx));s+='<rect x="'+(L+i*bw+bw*.18)+'" y="'+y+'" width="'+bw*.64+'" height="'+(H-B-y)+'" rx="2" style="fill:'+(ok(b)?"var(--g2)":"var(--bad)")+'"><title>'+b.id+': '+b.thc.toFixed(3)+'% THC</title></rect><text x="'+(L+i*bw+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" style="fill:var(--mute)">'+b.id.slice(-2)+'</text>'});
+ s+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+Y(.2)+'" y2="'+Y(.2)+'" style="stroke:var(--bad);stroke-dasharray:5 4"/><text x="'+(W-8)+'" y="'+(Y(.2)-4)+'" text-anchor="end" font-size="11" style="fill:var(--bad)">0.200% limit</text>';
+ $("c2").innerHTML=s}
+function renderLedger(){
+ $("src").textContent="Data source: "+src;$("tmp").style.display=API?"none":"";
+ var n=ledger.length;if(!n)return;
+ var kg=0,k30=0,kp=0,last=Date.parse(ledger[n-1].ts),c=0;
+ ledger.forEach(function(e){var p=JSON.parse(e.payload),t=Date.parse(e.ts);kg+=p.kg;if(last-t<30*864e5)k30+=p.kg;else if(last-t<60*864e5)kp+=p.kg});
+ batches.forEach(function(b){if(ok(b))c++});
+ var ch=kp?(k30-kp)/kp*100:0;
+ $("tick").innerHTML=[["Block height","#"+n,""],["Biomass logged",(kg/1000).toFixed(1)+" t",""],["Last 30 days",(k30/1000).toFixed(1)+" t",kp?'<div class="s '+(ch>=0?"up":"dn")+'">'+(ch>=0?"▲ ":"▼ ")+Math.abs(ch).toFixed(1)+'% vs prior 30 days</div>':""],["THC compliance",Math.round(c/batches.length*100)+"%",'<div class="s">'+c+' of '+batches.length+' batches</div>'],["Latest block",ledger[n-1].hash.slice(0,10)+"…",""]].map(function(k){return '<div class="card"><div class="s">'+k[0]+'</div><div class="k" style="font-size:20px">'+k[1]+'</div>'+k[2]+'</div>'}).join("");
+ $("blocks").innerHTML='<tr><th>Block</th><th>Time (UTC)</th><th>Event</th><th>Batch</th><th>Hash</th><th>Previous</th></tr>'+ledger.map(function(e,i){return '<tr class="click" tabindex="0" data-i="'+i+'"><td>#'+(i+1)+'</td><td>'+e.ts.replace("T"," ").replace("Z","")+'</td><td>'+e.type+'</td><td>'+e.batch+'</td><td class="mono">'+e.hash.slice(0,12)+'…</td><td class="mono">'+e.prev.slice(0,12)+'…</td></tr>'}).reverse().join("");
+ chart1();chart2()}
+function showBlock(e){var r=e.target.closest("tr[data-i]");if(!r)return;var b=ledger[+r.dataset.i];$("bdet").textContent="Block #"+(+r.dataset.i+1)+"\nHash:     "+b.hash+"\nPrevious: "+b.prev+"\n\n"+JSON.stringify(JSON.parse(b.payload),null,2)}
+$("blocks").addEventListener("click",showBlock);$("blocks").addEventListener("keydown",function(e){if(e.key==="Enter")showBlock(e)});
+$("rng").onclick=function(e){var b=e.target.closest("button");if(!b)return;R=+b.dataset.r;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});chart1()};
+$("c1").addEventListener("pointermove",function(e){if(!P1.length)return;var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*700,b=P1[0];P1.forEach(function(p){if(Math.abs(p.x-x)<Math.abs(b.x-x))b=p});$("mk").setAttribute("x1",b.x);$("mk").setAttribute("x2",b.x);$("mc").setAttribute("cx",b.x);$("mc").setAttribute("cy",b.y);$("mk").style.opacity=1;$("mc").style.opacity=1;$("tip1").textContent=b.id+" · "+b.d+" · cumulative "+(b.v/1000).toFixed(1)+" t"});
+$("vfy").onclick=async function(){var m=$("vmsg"),prev="0".repeat(64);
+ for(var i=0;i<ledger.length;i++){var e=ledger[i],bad="";
+  if(await sha(e.payload)!==e.hash)bad="its content no longer matches its hash";
+  else if(e.prev!==prev||JSON.parse(e.payload).prev!==prev)bad="it does not link to the block before it";
+  if(bad){m.className="msg err";m.textContent="Block #"+(i+1)+" failed: "+bad+". Every block after it is no longer trustworthy.";return}
+  prev=e.hash}
+ m.className="msg ok";m.textContent="All "+ledger.length+" blocks verified. Every hash matches its content and links to the block before it."};
+$("tmp").onclick=function(){if(!bak){bak=ledger[4].payload;ledger[4].payload=bak.replace(/"kg":[0-9.]+/,'"kg":99999');this.textContent="Restore block #5"}else{ledger[4].payload=bak;bak=null;this.textContent="Simulate tampering"}$("vmsg").className="msg"};
+function sv(k,v){try{localStorage.setItem("taim_"+k,JSON.stringify(v))}catch(e){}}
+function ld(k,d){try{var x=localStorage.getItem("taim_"+k);return x?JSON.parse(x):d}catch(e){return d}}
+function api(path,method,body){return fetch(API+path,{method:method||"GET",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:body?JSON.stringify(body):undefined}).then(function(r){if(r.status===401&&path!=="/api/me"&&path!=="/api/login"&&path!=="/api/signup")showAuth();return r})}
+function logHarvest(b){var tt=b.seed?b.ts.slice(0,10)+"T13:30:00Z":b.ts;work.push({who:b.by,section:b.plot,act:"Harvest",notes:b.id+" · "+fmt(b.kg)+" kg",ts:b.ts},{who:b.tby,section:b.plot,act:"THC / lab test",notes:b.id+" · "+b.thc.toFixed(3)+"%",ts:tt})}
+var ACT={c:["Planting","Irrigation","Fertiliser","Pest scouting","Soil test","THC / lab test","Harvest","Other"],l:["Feeding","Health check","Vaccination","Weighing","Milking / shearing","Treatment","Moving between camps","Other"]};
+function acts(){return company.type==="Livestock"?ACT.l:company.type==="Crops"?ACT.c:ACT.c.slice(0,7).concat(ACT.l)}
+function when(ts){return new Date(ts).toLocaleString("en-ZA",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+function opts(list,sel){return list.map(function(x){return "<option"+(x===sel?" selected":"")+">"+esc(x)+"</option>"}).join("")}
+function renderWork(){
+ $("co").textContent=company.name+" · "+company.type+" · Invented by M. Masipa";
+ if(document.activeElement!==$("cn"))$("cn").value=company.name;
+ $("ct").value=company.type;
+ var cur=$("wa").value,al=acts();$("wa").innerHTML=opts(al,al.indexOf(cur)>-1?cur:al[0]);
+ var secs=uniq(plots.map(function(p){return p.code}).concat(work.map(function(w){return w.section}))),ppl=uniq(work.map(function(w){return w.who}));
+ $("secs").innerHTML=secs.map(function(s){return "<option>"+esc(s)+"</option>"}).join("");
+ var fs=$("fsec").value||"All sections",fp=$("fper").value||"All people";
+ $("fsec").innerHTML=opts(["All sections"].concat(secs),fs);$("fper").innerHTML=opts(["All people"].concat(ppl),fp);
+ fs=$("fsec").value;fp=$("fper").value;
+ var rows=work.filter(function(w){return(fs==="All sections"||w.section===fs)&&(fp==="All people"||w.who===fp)}).sort(function(a,b){return Date.parse(b.ts)-Date.parse(a.ts)});
+ $("wtab").innerHTML='<tr><th>Date and time</th><th>Section</th><th>Person</th><th>Activity</th><th>Notes</th></tr>'+rows.slice(0,200).map(function(w){return "<tr><td>"+when(w.ts)+"</td><td>"+esc(w.section)+"</td><td>"+esc(w.who)+"</td><td>"+esc(w.act)+"</td><td>"+esc(w.notes||"")+"</td></tr>"}).join("");
+ $("wcount").textContent=rows.length+" entries"+(rows.length>200?" (showing the latest 200)":"")}
+$("csave").onclick=async function(){var n=$("cn").value.trim(),m=$("cmsg");
+ if(!n){m.className="msg err";m.textContent="Enter your company name.";return}
+ var c={name:n,type:$("ct").value};
+ if(API){try{var r=await api("/api/company","PUT",c);if(!r.ok)throw 0}catch(e){m.className="msg err";m.textContent="Could not save to the database. Check that the API is running.";return}}
+ company=c;sv("company",c);m.className="msg ok";m.textContent="Saved. New ledger blocks will carry "+n+" as the company.";renderWork()};
+$("wsave").onclick=async function(){var m=$("wmsg"),w={who:$("wn").value.trim(),section:$("ws").value.trim(),act:$("wa").value,notes:$("wo").value.trim()};
+ if(!w.who||!w.section){m.className="msg err";m.textContent="Enter your full name and the section you worked in.";return}
+ if(API){try{var r=await api("/api/work","POST",w);if(!r.ok)throw 0;await load()}catch(e){m.className="msg err";m.textContent="Could not save to the database. Check that the API is running.";return}}
+ else{w.ts=new Date().toISOString();w.u=1;work.push(w);sv("work",work.filter(function(x){return x.u}));renderWork()}
+ $("wo").value="";m.className="msg ok";m.textContent="Saved: "+w.who+", "+w.act+", "+w.section+(w.ts?", "+when(w.ts):". The server recorded the time.")};
+$("fsec").onchange=renderWork;$("fper").onchange=renderWork;
+var TH=["auto","green","white","dark"],TL={auto:"Auto",green:"Light green",white:"White",dark:"Dark"},th=ld("theme","auto");if(TH.indexOf(th)<0)th="auto";
+function applyTheme(){var r=document.documentElement;if(th==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",th);$("tg").textContent="Theme: "+TL[th]}
+$("tg").onclick=function(){th=TH[(TH.indexOf(th)+1)%TH.length];sv("theme",th);applyTheme()};
+applyTheme();
+var WXN={0:"Clear sky",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with hail"};
+function wxName(c){return WXN[c]||(c>=71&&c<=77?"Snow":"Unsettled")}
+var SNAPS={molemole:{place:"Molemole, Limpopo",w:{t:17,h:null,wind:null,name:"Sunny",days:[{d:"2026-12-08",hi:31,lo:18,rain:15,name:"Clear sky"},{d:"2026-12-09",hi:31,lo:18,rain:10,name:"Partly cloudy"},{d:"2026-12-10",hi:29,lo:18,rain:10,name:"Clear sky"}]}},
+ pretoria:{place:"Pretoria",w:{t:18,h:null,wind:null,name:"Partly sunny",days:[{d:"2026-12-08",hi:30,lo:18,rain:15,name:"Clear sky"},{d:"2026-12-09",hi:30,lo:18,rain:30,name:"Cloudy"},{d:"2026-12-10",hi:28,lo:17,rain:10,name:"Partly cloudy"}]}}};
+function adv(w){var d=w.days[0],t=Math.max(w.t,d.hi);
+ if(d.rain>=60||/thunder/i.test(w.name))return["warn","Rain likely: hold irrigation and spraying, and plan harvest for a dry window."];
+ if(w.wind!=null&&w.wind>=20)return["warn","Windy: avoid spraying and keep light covers secured."];
+ if(t>=33)return["warn","Hot day: irrigate early, give animals shade and water, and rest crews in the afternoon."];
+ return["","Good conditions for field work."]}
+function showWx(w,place,note){WXC={w:w,place:place,note:note};var a=adv(w);
+ $("wxp").textContent="Today’s weather · "+place;$("wxn").textContent=note;
+ $("wxb").innerHTML='<div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><div><div class="wxt">'+Math.round(w.t)+'°C</div><div class="s">'+w.name+'</div></div><div class="s">'+(w.h!=null?'Humidity '+Math.round(w.h)+'%<br>':'')+(w.wind!=null?'Wind '+Math.round(w.wind)+' km/h':'')+'</div><div style="flex:1;min-width:200px"><span class="pill '+a[0]+'" style="white-space:normal;border-radius:10px;padding:4px 10px">'+a[1]+'</span></div></div><div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">'+w.days.map(function(d,i){return '<div class="wd"><b>'+(i?new Date(d.d+"T12:00:00").toLocaleDateString("en-ZA",{weekday:"short"}):"Today")+'</b><div>'+Math.round(d.hi)+'° / '+Math.round(d.lo)+'°</div><div class="s">'+d.name+' · '+d.rain+'% rain</div></div>'}).join("")+'</div>'}
+function snap(k){var x=SNAPS[k||"molemole"];showWx(x.w,x.place+" (snapshot)","Snapshot taken 8 Dec 2026, early morning");$("wxsn").hidden=false}
+async function fetchWx(lat,lon,place){
+ var r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3");
+ if(!r.ok)throw 0;var d=await r.json(),c=d.current,q=d.daily;
+ showWx({t:c.temperature_2m,h:c.relative_humidity_2m,wind:c.wind_speed_10m,name:wxName(c.weather_code),days:q.time.map(function(x,i){return{d:x,hi:q.temperature_2m_max[i],lo:q.temperature_2m_min[i],rain:q.precipitation_probability_max[i],name:wxName(q.weather_code[i])}})},place,"Live · updated "+new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"}));
+ sv("wxplace",{lat:lat,lon:lon,place:place});$("wxm").className="msg";$("wxsn").hidden=true}
+function wxFail(){snap();var m=$("wxm");m.className="msg err";m.textContent="Live weather could not load. This page cannot call weather services from where it is published. Open the app from its own web address (the free hosting steps are in the guide) or check your internet. Showing a real snapshot from 8 Dec 2026."}
+$("wxl").onclick=function(){var m=$("wxm");
+ if(!navigator.geolocation){m.className="msg err";m.textContent="This device cannot share its location. Search for a town instead.";return}
+ navigator.geolocation.getCurrentPosition(function(p){var la=p.coords.latitude,lo=p.coords.longitude;fetchWx(la,lo,"Your location ("+la.toFixed(2)+", "+lo.toFixed(2)+")").catch(wxFail)},function(){m.className="msg err";m.textContent="Location access was declined. Search for a town instead."},{timeout:10000})};
+$("wxs").onclick=async function(){var q=$("wxq").value.trim(),m=$("wxm");if(!q)return;
+ try{var r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(q)),d=await r.json();
+  if(!d.results||!d.results.length){m.className="msg err";m.textContent="No place found for “"+q+"”. Try a nearby town.";return}
+  var g=d.results[0];await fetchWx(g.latitude,g.longitude,g.name+(g.admin1?", "+g.admin1:"")+(g.country?", "+g.country:""))}catch(e){wxFail()}};
+$("wxq").addEventListener("keydown",function(e){if(e.key==="Enter")$("wxs").click()});
+var sp=ld("wxplace",null);
+if(sp)fetchWx(sp.lat,sp.lon,sp.place).catch(wxFail);else{snap();if(navigator.permissions&&navigator.geolocation)navigator.permissions.query({name:"geolocation"}).then(function(s){if(s.state==="granted")$("wxl").click()}).catch(function(){})}
+var tok={},me=null,CHAINS=["hedera","algorand","xrpl","stellar","tron"],CN={hedera:"Hedera",algorand:"Algorand",xrpl:"XRP Ledger",stellar:"Stellar",tron:"TRON"};
+function tkey(id,ch){return id+"|"+ch}
+function tstat(b,ch){return tok[tkey(b.id,ch)]||{status:ok(b)?"pending":"blocked"}}
+function tpill(s){var m={minted:["Minted",""],sent:["Sent",""],offered:["Offer sent","warn"],sending:["Sending…","warn"],pending:["Pending","warn"],minting:["Minting…","warn"],failed:["Failed, retry","bad"],blocked:["Blocked: THC","bad"]}[s]||[s,""];return pill(m[0],m[1])}
+function tokOne(b,ch){var t=tstat(b,ch),h='<b>'+CN[ch]+'</b> '+tpill(t.status);
+ if(t.status==="minted")return h+' <span class="s">'+(t.sim?'Simulated, not on a blockchain':tdesc(ch,t))+'</span>'+(t.sim?'':'<div class="hash" style="margin-top:6px">Transaction: <a href="'+tlink(t)+'" target="_blank" rel="noopener">'+esc(t.tx)+'</a></div>')+sendBtn(b,ch);
+ if(t.status==="sent"||t.status==="offered")return h+' <span class="s">'+(t.sim?'Simulated, not on a blockchain. ':'')+(t.status==="offered"?'Offer made to ':'Sent to ')+esc(shortA(t.sent_to))+'</span>'+(t.status==="offered"?'<div class="s">The receiver must accept the offer in their XRP Ledger wallet.</div>':'')+viewBtn(b,ch);
+ if(t.status==="blocked")return h+' <span class="s">THC is above 0.200%, so this cannot be minted.</span>';
+ if(t.status==="minting")return h;
+ if(API&&me&&me.role!=="owner")return h+' <span class="s">Only the account owner can mint.</span>';
+ return h+(t.error?' <span class="s">'+esc(t.error)+'</span>':'')+'<div style="margin-top:6px"><button class="btn mintb" data-id="'+b.id+'" data-ch="'+ch+'" style="margin:0">Mint on '+CN[ch]+'</button></div>'}
+function tokHtml(b){if(!CHAINS.length)return '<div class="s">No blockchain network is switched on yet. Add your keys in the server settings to enable minting.</div>';return artPreview(b)+CHAINS.map(function(ch){return '<div style="margin-bottom:12px">'+tokOne(b,ch)+'</div>'}).join("")+'<div class="msg" id="tkm" role="status"></div>'+(API?'':'<div class="note">Demo mode: minting is simulated. The connected version mints on the networks you switch on, using test networks first.</div>')}
+$("passport").addEventListener("click",async function(e){var bt=e.target.closest(".mintb");if(!bt)return;var id=bt.dataset.id,ch=bt.dataset.ch,m=$("tkm");
+ if(API){bt.disabled=true;m.className="msg ok";m.textContent="Minting on "+CN[ch]+"… this can take up to a minute.";
+  try{m.textContent="Publishing the artwork for wallets…";await publishArt(id);m.textContent="Minting on "+CN[ch]+"… this can take up to a minute.";var r=await api("/api/batches/"+id+"/mint/"+ch,"POST",{});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(r.status===403?"Only the account owner can mint.":(j.detail||"Mint failed."))}await load();openNft(id,ch)}catch(x){m.className="msg err";m.textContent=x.message;bt.disabled=false}}
+ else{tok[tkey(id,ch)]={chain:ch,status:"minted",token:"SIMULATED",serial:1,tx:"simulated",sim:1};renderQR();openNft(id,ch)}});
+/* ---------- team chat ---------- */
+var dir=[],msgs=[],conv="team",lastId=0,seen=ld("seen",{}),PICK_TEL="",pollN=0;
+function myId(){return me?me.id:0}
+function ckey(m){return m.to==null?"team":(m.from===myId()?String(m.to):String(m.from))}
+function convMsgs(k){return msgs.filter(function(m){return ckey(m)===k})}
+function unread(k){var s=seen[k]||0;return convMsgs(k).filter(function(m){return m.id>s&&m.from!==myId()}).length}
+function pname(k){return k==="team"?"Whole team":(dir.filter(function(u){return String(u.id)===k})[0]||{name:"?"}).name}
+function renderChat(){
+ var on=$("chat").classList.contains("on"),list=convMsgs(conv);
+ if(on&&list.length){seen[conv]=Math.max(seen[conv]||0,list[list.length-1].id);sv("seen",seen)}
+ var keys=["team"].concat(dir.filter(function(u){return u.id!==myId()}).map(function(u){return String(u.id)})),tot=0;
+ $("clist").innerHTML=keys.map(function(k){var n=unread(k);tot+=n;return '<div class="cv'+(k===conv?' on':'')+'" tabindex="0" data-k="'+k+'"><span>'+esc(pname(k))+'</span>'+(n?'<span class="pill bad">'+n+'</span>':'')+'</div>'}).join("");
+ $("cbadge").textContent=tot;$("cbadge").hidden=!tot;
+ $("chead").textContent=pname(conv);$("chcall").hidden=!(API&&conv!=="team");
+ $("cmsgs").innerHTML=list.map(function(m){var mine=m.from===myId();return '<div class="bub'+(mine?' me':'')+'"><div class="s">'+(mine?'You':esc(m.sender))+' · '+when(m.ts)+'</div>'+esc(m.body)+'</div>'}).join("")||'<div class="s">No messages yet. Say hello.</div>';
+ $("cmsgs").scrollTop=$("cmsgs").scrollHeight}
+function pickConv(e){var r=e.target.closest(".cv");if(!r)return;conv=r.dataset.k;renderChat()}
+$("clist").addEventListener("click",pickConv);$("clist").addEventListener("keydown",function(e){if(e.key==="Enter")pickConv(e)});
+document.querySelector("[data-t=chat]").addEventListener("click",function(){setTimeout(renderChat,0)});
+async function loadDir(){var r=await api("/api/directory");if(r.ok)dir=await r.json()}
+async function poll(){if(!API||!me)return 0;try{var r=await api("/api/inbox?after="+lastId);if(!r.ok)return 0;var n=await r.json();if(n.length){n.forEach(function(m){msgs.push(m);lastId=Math.max(lastId,m.id)});renderChat()}return n.length}catch(e){return 0}}
+async function startChat(){await loadDir();msgs=[];lastId=0;var c;do{c=await poll()}while(c===200);renderChat();
+ setInterval(function(){if(document.visibilityState!=="visible")return;pollN++;if(pollN%12===0)loadDir().then(renderChat);poll()},5000)}
+function demoChat(){var names=["Thabo M.","Nomsa D.","Kagiso P.","Lerato K.","Sipho N."],t0=Date.now()-18e6;
+ dir=names.map(function(n,i){return{id:i+1,name:n,role:"member"}});dir.push({id:0,name:"M. Masipa",role:"owner"});
+ msgs=[{id:1,from:1,to:null,sender:"Thabo M.",body:"Camp 4 water trough is fixed.",ts:new Date(t0).toISOString()},{id:2,from:2,to:null,sender:"Nomsa D.",body:"Harvest crew starts at 6am tomorrow.",ts:new Date(t0+36e5).toISOString()},{id:3,from:4,to:0,sender:"Lerato K.",body:"THC results for the latest batch are ready.",ts:new Date(t0+72e5).toISOString()}].concat(ld("chat",[]));
+ $("cdemo").hidden=false;renderChat()}
+$("csend").onclick=async function(){var t=$("cin").value.trim(),e=$("cerr");if(!t)return;e.className="msg";
+ if(API){try{var r=await api("/api/messages","POST",{to:conv==="team"?null:+conv,body:t});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(r.status===429?"You are sending too fast. Wait a moment.":(typeof j.detail==="string"?j.detail:"Could not send."))}$("cin").value="";await poll()}catch(x){e.className="msg err";e.textContent=x.message}}
+ else{var id=msgs.reduce(function(a,m){return Math.max(a,m.id)},100)+1;msgs.push({id:id,from:0,to:conv==="team"?null:+conv,sender:"You",body:t,ts:new Date().toISOString()});sv("chat",msgs.filter(function(x){return x.id>100}));$("cin").value="";renderChat()}};
+$("cin").addEventListener("keydown",function(e){if(e.key==="Enter")$("csend").click()});
+/* ---------- add a team member from phone contacts (you choose one contact; the app never sees the rest) ---------- */
+$("tpick").onclick=async function(){var m=$("tmm");
+ if(!("contacts" in navigator&&"ContactsManager" in window)){m.className="msg err";m.textContent="This browser cannot open your contact list. Type the details instead.";return}
+ try{var r=await navigator.contacts.select(["name","email","tel"],{multiple:false});if(!r.length)return;var c=r[0];
+  $("tn").value=(c.name&&c.name[0])||"";$("te").value=(c.email&&c.email[0])||"";PICK_TEL=(c.tel&&c.tel[0])||"";
+  m.className="msg ok";m.textContent="Contact filled in. Add an email if it is blank and a temporary password, then press Add team member."}catch(e){m.className="msg err";m.textContent="Could not read the contact."}};
+function showAuth(){$("auth").hidden=false;$("lo").hidden=true;api("/api/config").then(function(r){return r.json()}).then(function(c){if(c.signup===false){$("gosu").hidden=true;authMode("l")}}).catch(function(){})}
+async function enter(){$("auth").hidden=true;await load();
+ $("who2").textContent="Signed in as "+me.name+" · "+(me.title||(me.role==="owner"?"Owner":"Team member"));$("lo").hidden=false;
+ $("wn").value=me.name;$("wn").readOnly=true;if(!$("hb").value)$("hb").value=me.name;
+ $("secwrap").hidden=false;$("pwwrap").hidden=false;$("teamwrap").hidden=me.role!=="owner";if(me.role==="owner")await loadTeam();await startChat()}
+function authMode(m){$("lf").hidden=m!=="l";$("sf").hidden=m!=="s"}
+$("gosu").onclick=function(e){e.preventDefault();authMode("s")};$("golg").onclick=function(e){e.preventDefault();authMode("l")};
+async function authPost(path,body,m){m.className="msg";
+ try{var r=await api(path,"POST",body),j=await r.json().catch(function(){return{}});
+  if(!r.ok){m.className="msg err";m.textContent=r.status===429?"Too many attempts. Wait 15 minutes and try again.":r.status===422?"Please check every field. The password needs at least 10 characters.":(typeof j.detail==="string"?j.detail:"Something went wrong.");return}
+  me=j;$("lp").value="";$("spw").value="";await enter()}catch(e){m.className="msg err";m.textContent="Could not reach the server."}}
+$("lgo").onclick=function(){authPost("/api/login",{email:$("le").value.trim(),password:$("lp").value},$("lmsg"))};
+$("sgo").onclick=function(){authPost("/api/signup",{company:$("sco").value.trim(),type:$("sty").value,name:$("snm").value.trim(),title:$("sti").value.trim(),email:$("sem").value.trim(),password:$("spw").value,sample:$("ssm").checked},$("smsg"))};
+["le","lp"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")$("lgo").click()})});
+$("spw").addEventListener("keydown",function(e){if(e.key==="Enter")$("sgo").click()});
+$("lo").onclick=async function(){try{await api("/api/logout","POST",{})}catch(e){}location.reload()};
+async function loadTeam(){var r=await api("/api/team");if(!r.ok)return;var t=await r.json();
+ $("tmt").innerHTML='<tr><th>Name</th><th>Title</th><th>Email</th><th>Role</th><th></th></tr>'+t.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.title||'')+'</td><td>'+esc(u.email)+'</td><td>'+u.role+(u.active?'':' (inactive)')+'</td><td>'+(u.active&&u.id!==me.id?'<button class="btn" style="margin:0;padding:4px 10px" data-off="'+u.id+'">Deactivate</button>':'')+'</td></tr>'}).join("")}
+$("tadd").onclick=async function(){var m=$("tmm"),b={name:$("tn").value.trim(),title:$("tt").value.trim(),email:$("te").value.trim(),password:$("tp").value};
+ if(!b.name||!b.email||b.password.length<10){m.className="msg err";m.textContent="Enter a name, an email and a temporary password of at least 10 characters.";return}
+ var r=await api("/api/team","POST",b),j=await r.json().catch(function(){return{}});
+ if(!r.ok){m.className="msg err";m.textContent=r.status===422?"Check the email address and the password length.":(typeof j.detail==="string"?j.detail:"Could not add this person.");return}
+ m.className="msg ok";m.textContent="Added "+b.name+". Share the temporary password with them privately and ask them to change it after logging in.";$("tn").value="";$("tt").value="";$("te").value="";$("tp").value="";
+ var dg=PICK_TEL.replace(/\D/g,"");PICK_TEL="";if(dg.charAt(0)==="0"&&dg.length===10)dg="27"+dg.slice(1);
+ if(dg){var a=document.createElement("a");a.href="https://wa.me/"+dg+"?text="+encodeURIComponent("Hi "+b.name+", you have been added to "+company.name+" on TAIM Agri-Chain OS. Log in at "+location.origin+" with "+b.email+". I will give you your temporary password separately.");a.target="_blank";a.rel="noopener";a.textContent=" Open WhatsApp to tell them";m.appendChild(a)}
+ await loadTeam();await loadDir();renderChat()};
+$("tmt").addEventListener("click",async function(e){var b=e.target.closest("[data-off]");if(!b)return;if(!confirm("Deactivate this person? They will be signed out and unable to log in."))return;await api("/api/team/"+b.dataset.off+"/deactivate","POST",{});await loadTeam()});
+$("scs").onclick=async function(){var m=$("scm"),b={code:$("sc").value.trim(),ha:parseFloat($("sh").value),cult:$("sk").value.trim(),stage:$("sg").value};var la=parseFloat($("sla").value),lo=parseFloat($("slo").value);if(!isNaN(la)&&!isNaN(lo)){b.lat=la;b.lon=lo}
+ if(!b.code||!(b.ha>0)||!b.cult){m.className="msg err";m.textContent="Enter a section name, its size in hectares and what it produces.";return}
+ var r=await api("/api/plots","POST",b),j=await r.json().catch(function(){return{}});
+ if(!r.ok){m.className="msg err";m.textContent=r.status===422?"Use letters, numbers, spaces and - _ . / in the section name.":(typeof j.detail==="string"?j.detail:"Could not add the section.");return}
+ m.className="msg ok";m.textContent="Section added.";$("sc").value="";$("sh").value="";$("sk").value="";await load()};
+$("pch").onclick=async function(){var m=$("pcm"),b={current:$("pc").value,new:$("pn").value};
+ if(b.new.length<10){m.className="msg err";m.textContent="The new password needs at least 10 characters.";return}
+ var r=await api("/api/password","POST",b),j=await r.json().catch(function(){return{}});
+ if(!r.ok){m.className="msg err";m.textContent=typeof j.detail==="string"?j.detail:"Could not change the password.";return}
+ m.className="msg ok";m.textContent="Password changed. Other devices were signed out.";$("pc").value="";$("pn").value=""};
+if(!API){$("clrw").hidden=false;$("wn").value="M. Masipa";$("hb").value="M. Masipa"}
+$("clr").onclick=function(){if(!confirm("Clear all data saved on this phone? This cannot be undone."))return;try{Object.keys(localStorage).filter(function(k){return k.indexOf("taim_")===0&&k!=="taim_theme"}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.reload()};
+/* ---------- share (opens the phone's own share menu) ---------- */
+function wxText(){if(!WXC)return"";var w=WXC.w,a=adv(w),ev=[];
+ w.days.forEach(function(d,i){if(d.rain>=50||/thunder/i.test(d.name))ev.push((i?new Date(d.d+"T12:00:00").toLocaleDateString("en-ZA",{weekday:"long"}):"Today")+": "+d.name+", "+d.rain+"% chance of rain")});
+ return "Weather in "+WXC.place+": "+Math.round(w.t)+"°C, "+w.name+". Today "+Math.round(w.days[0].hi)+"°/"+Math.round(w.days[0].lo)+"°. "+(ev.length?"Weather events: "+ev.join("; ")+". ":"No major weather events expected in the next 3 days. ")+"Advice: "+a[1]+(/Snapshot/.test(WXC.note)?" (sample snapshot)":"")}
+function batchText(b){var blk=ledger.filter(function(e){return e.batch===b.id})[0];
+ return company.name+" batch "+b.id+": section "+b.plot+", harvested "+b.harv+", "+fmt(b.kg)+" kg, THC "+b.thc.toFixed(3)+"% ("+(ok(b)?"within the 0.200% limit":"ABOVE the 0.200% limit")+"). Ledger hash: "+(blk?blk.hash.slice(0,16)+"…":"n/a")+". "+wxText()}
+async function doShare(text,msgId){var m=$(msgId),data={title:"TAIM Agri-Chain OS",text:text,url:location.href.split("#")[0]};m.className="msg";
+ try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(text+"\n"+data.url);m.className="msg ok";m.textContent="Copied. Paste it into WhatsApp, Instagram or Facebook.";return}catch(e){}
+ m.className="msg ok";m.textContent="Copy this message: "+text}
+$("wxsh").onclick=function(){doShare(company.name+": "+(wxText()||"The weather has not loaded yet."),"wxm")};
+$("passport").addEventListener("click",function(e){var bt=e.target.closest(".bsh");if(!bt)return;var b=batches.filter(function(x){return x.id===bt.dataset.id})[0];if(b)doShare(batchText(b),"shm")});
+/* ---------- five networks ---------- */
+function tdesc(ch,t){var s=String(t.token||"");if(ch==="hedera")return "Token "+esc(s)+" · serial "+t.serial;if(ch==="algorand")return "Asset "+esc(s);if(ch==="stellar")return "Asset "+esc(s.split(":")[0]);if(ch==="tron")return "Token "+esc(s.slice(0,10))+"…";return "NFT "+esc(s.slice(0,12))+"…"}
+function tlink(t){var n=t.net||"testnet",x=encodeURIComponent(t.tx),c=t.chain;
+ if(c==="algorand")return "https://lora.algokit.io/"+encodeURIComponent(n)+"/transaction/"+x;
+ if(c==="xrpl")return (n==="mainnet"?"https://livenet.xrpl.org/transactions/":"https://testnet.xrpl.org/transactions/")+x;
+ if(c==="stellar")return "https://stellar.expert/explorer/"+(n==="mainnet"||n==="public"?"public":"testnet")+"/tx/"+x;
+ if(c==="tron")return (n==="mainnet"?"https://tronscan.org/#/transaction/":"https://nile.tronscan.org/#/transaction/")+x;
+ return "https://hashscan.io/"+encodeURIComponent(n)+"/transaction/"+x}
+function tsum(b){if(!CHAINS.length)return pill("Off","");var n=0;CHAINS.forEach(function(ch){if(["minted","sent","offered"].indexOf(tstat(b,ch).status)>-1)n++});if(n)return pill(n+" of "+CHAINS.length+" minted","");return ok(b)?pill("Pending","warn"):pill("Blocked: THC","bad")}
+/* ---------- map with heat zones (tap the hectares card) ---------- */
+var MAPC=0;
+function hav(a,b){var t=Math.PI/180,dl=(b.lat-a.lat)*t,dn=(b.lon-a.lon)*t,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dn/2)*Math.sin(dn/2);return 12742*Math.asin(Math.sqrt(x))}
+function clusters(){var cs=[];plots.filter(function(p){return p.lat!=null&&p.lon!=null}).forEach(function(p){var c=cs.filter(function(c){return c.some(function(q){return hav(p,q)<25})})[0];if(c)c.push(p);else cs.push([p])});return cs}
+function pStats(p){var bs=batches.filter(function(b){return b.plot===p.code}),kg=0,th=0;bs.forEach(function(b){kg+=b.kg;th+=b.thc});return{kg:kg,kgha:bs.length?kg/p.ha:null,thc:bs.length?th/bs.length:(p.thc==null?null:p.thc),rec:bs.some(function(b){return Date.now()-Date.parse(b.harv)<14*864e5}),n:bs.length}}
+function heat(t){t=Math.max(0,Math.min(1,t));return"hsl("+Math.round(140-140*t)+",72%,48%)"}
+function renderMap(){
+ var cs=clusters(),mode=$("mapm").value,W=700,H=420,P=46,mx=1,sv="";
+ plots.forEach(function(p){var s=pStats(p);if(s.kgha)mx=Math.max(mx,s.kgha)});
+ $("mapc").innerHTML=cs.map(function(c,i){return '<option value="'+i+'">'+esc(c[0].code)+(c.length>1?' + '+(c.length-1)+' more':'')+'</option>'}).join("")||'<option>No locations yet</option>';
+ if(MAPC>=cs.length)MAPC=0;$("mapc").value=MAPC;
+ function col(s){var v=mode==="y"?(s.kgha==null?null:s.kgha/mx):(s.thc==null?null:s.thc/0.25);return v==null?null:heat(v)}
+ if(cs.length){var c=cs[MAPC],lat0=c.reduce(function(a,p){return a+p.lat},0)/c.length,lon0=c.reduce(function(a,p){return a+p.lon},0)/c.length,k=Math.cos(lat0*Math.PI/180)*111320;
+  var it=c.map(function(p){var s=Math.sqrt(p.ha*1e4);return{p:p,x:(p.lon-lon0)*k,y:-(p.lat-lat0)*110574,s:s}});
+  var x0=Math.min.apply(null,it.map(function(i){return i.x-i.s/2})),x1=Math.max.apply(null,it.map(function(i){return i.x+i.s/2})),y0=Math.min.apply(null,it.map(function(i){return i.y-i.s/2})),y1=Math.max.apply(null,it.map(function(i){return i.y+i.s/2})),ms=Math.max.apply(null,it.map(function(i){return i.s})),
+  sc=Math.min((W-2*P)/(x1-x0||1),(H-2*P)/(y1-y0||1),260/ms),ox=(W-(x1-x0)*sc)/2-x0*sc,oy=(H-(y1-y0)*sc)/2-y0*sc;
+  it.forEach(function(i){var st=pStats(i.p),f=col(st),px=ox+(i.x-i.s/2)*sc,py=oy+(i.y-i.s/2)*sc,w=i.s*sc,hv=i.p.stage==="Harvest ready";
+   sv+='<rect x="'+px+'" y="'+py+'" width="'+w+'" height="'+w+'" rx="4" style="fill:'+(f||"var(--gl)")+';fill-opacity:'+(f?.88:1)+';stroke:'+(hv?"#e07b00":st.rec?"var(--g)":"var(--line)")+';stroke-width:'+(hv||st.rec?4:1.5)+(hv?';stroke-dasharray:8 5':'')+'"><title>'+esc(i.p.code)+'</title></rect><text x="'+(px+w/2)+'" y="'+(py+w/2-2)+'" text-anchor="middle" font-size="13" style="fill:var(--ink);stroke:var(--card);stroke-width:3px;paint-order:stroke;font-weight:600">'+esc(i.p.code)+'</text><text x="'+(px+w/2)+'" y="'+(py+w/2+15)+'" text-anchor="middle" font-size="12" style="fill:var(--ink);stroke:var(--card);stroke-width:3px;paint-order:stroke">'+(mode==="y"?(st.kgha==null?"no harvest yet":fmt(st.kgha)+" kg/ha"):(st.thc==null?"no reading":st.thc.toFixed(3)+"% THC"))+'</text>'});
+  var nice=[10,20,50,100,200,500,1000,2000,5000,10000].filter(function(m){return m*sc<=W/3}).pop()||10;
+  sv+='<line x1="'+P+'" x2="'+(P+nice*sc)+'" y1="'+(H-16)+'" y2="'+(H-16)+'" style="stroke:var(--ink);stroke-width:3"/><text x="'+P+'" y="'+(H-22)+'" font-size="12" style="fill:var(--ink)">'+(nice>=1000?nice/1000+" km":nice+" m")+'</text><text x="'+(W-24)+'" y="26" text-anchor="middle" font-size="13" style="fill:var(--ink);font-weight:700">N ↑</text>'}
+ else sv='<text x="350" y="210" text-anchor="middle" style="fill:var(--mute)">No section has a saved location yet.</text>';
+ $("mapsv").innerHTML=sv;
+ $("mapleg").innerHTML='<div style="height:12px;border-radius:6px;background:linear-gradient(90deg,hsl(140,72%,48%),hsl(70,72%,48%),hsl(0,72%,48%))"></div><div class="s" style="display:flex;justify-content:space-between"><span>'+(mode==="y"?"0 kg/ha":"0% THC")+'</span><span>'+(mode==="y"?fmt(mx)+" kg/ha":"0.250% THC (limit 0.200%)")+'</span></div><div class="s" style="margin-top:6px">Orange dashed outline: harvest ready. Green outline: harvested in the last 14 days. Grey: nothing recorded yet.</div>';
+ $("mapt").innerHTML='<tr><th>Section</th><th>Size</th><th>Stage</th><th>Harvested</th><th>kg/ha</th><th>THC</th><th>Location</th></tr>'+plots.map(function(p){var s=pStats(p);return '<tr><td>'+esc(p.code)+'</td><td>'+p.ha+' ha</td><td>'+esc(p.stage)+'</td><td>'+(s.n?fmt(s.kg)+' kg':'–')+'</td><td>'+(s.kgha==null?'–':fmt(s.kgha))+'</td><td>'+(s.thc==null?'–':s.thc.toFixed(3)+'%')+'</td><td>'+(p.lat!=null&&p.lon!=null?'<a href="https://www.google.com/maps?q='+encodeURIComponent(p.lat+","+p.lon)+'" target="_blank" rel="noopener">Open in Maps</a>':'No location saved')+'</td></tr>'}).join("")}
+function openMap(){$("mapov").hidden=false;renderMap()}
+$("kpis").addEventListener("click",function(e){if(e.target.closest(".kpm"))openMap()});
+$("kpis").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.closest(".kpm"))openMap()});
+$("mapx").onclick=function(){$("mapov").hidden=true};
+$("mapov").addEventListener("click",function(e){if(e.target===$("mapov"))$("mapov").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("mapov").hidden=true});
+$("mapm").onchange=renderMap;$("mapc").onchange=function(){MAPC=+this.value;renderMap()};
+$("sgps").onclick=function(){var m=$("scm");if(!navigator.geolocation){m.className="msg err";m.textContent="This device cannot share its location. Type the coordinates instead.";return}
+ navigator.geolocation.getCurrentPosition(function(p){$("sla").value=p.coords.latitude.toFixed(5);$("slo").value=p.coords.longitude.toFixed(5);m.className="msg ok";m.textContent="Location filled in. Stand in the section you are adding."},function(){m.className="msg err";m.textContent="Location access was declined."},{timeout:10000})};
+/* ---------- TAIM Academy: outdoor hemp courses ---------- */
+function sx(x,y,s,sz,w,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||"middle")+'" font-size="'+(sz||12)+'" style="fill:var(--ink);font-weight:'+(w||400)+'">'+s+'</text>'}
+function lfa(x,y,s,r){var o="";[-64,-32,0,32,64].forEach(function(a){o+='<ellipse cx="0" cy="-13" rx="2.6" ry="12" transform="rotate('+a+')"/>'});return '<g transform="translate('+x+','+y+') rotate('+r+') scale('+s+')" style="fill:var(--g2)">'+o+'</g>'}
+function pl(x,gy,h,k){var s='<line x1="'+x+'" y1="'+gy+'" x2="'+x+'" y2="'+(gy-h)+'" style="stroke:var(--g);stroke-width:'+Math.max(2,h/40)+';stroke-linecap:round"/>',n=Math.max(2,Math.round(h/28)),sc=Math.min(1.4,.45+h/110),i;
+ for(i=1;i<=n;i++)s+=lfa(x+(i%2?3:-3),gy-h*i/(n+1),sc*(1-i/(n+3)*.5),i%2?55:-55);
+ s+=lfa(x,gy-h,sc*.6,0);
+ if(k==="f")for(i=0;i<5;i++)s+='<circle cx="'+(x+(i%2?5:-5))+'" cy="'+(gy-h+8+i*9)+'" r="3.2" style="fill:#c9a227"/>';
+ if(k==="s")for(i=0;i<6;i++)s+='<circle cx="'+(x+(i%2?5:-5))+'" cy="'+(gy-h+8+i*8)+'" r="3.2" style="fill:#8a6a2f"/>';
+ return s}
+function flow(steps,y0){var s="",w=140,g=46;steps.forEach(function(st,i){var x=i*(w+g);
+ s+='<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="64" rx="10" style="fill:var(--gl);stroke:var(--g2);stroke-width:2"/>'+sx(x+w/2,y0+28,st[0],13,600)+sx(x+w/2,y0+46,st[1],13,600);
+ if(i<steps.length-1)s+='<path d="M'+(x+w+8)+' '+(y0+32)+' L'+(x+w+g-8)+' '+(y0+32)+'" style="stroke:var(--g);stroke-width:3;fill:none"/><path d="M'+(x+w+g-8)+' '+(y0+32)+' l-8 -6 v12 z" style="fill:var(--g)"/>'});return s}
+var FIG={
+ rules:function(){return{vb:"0 0 698 110",svg:flow([["Permits and","approvals"],["Certified low-THC","seed only"],["Plant on the","permitted site"],["Test, record","and report"]],20)}},
+ test:function(){return{vb:"0 0 698 110",svg:flow([["Plan sampling","with your lab"],["Lab tests","the samples"],["Certificate shows","below the limit"],["Record it, then","cut and move"]],20)}},
+ soil:function(){var s='<circle cx="70" cy="55" r="26" style="fill:#f2c230"/>';for(var i=0;i<8;i++){var a=i*Math.PI/4;s+='<line x1="'+(70+34*Math.cos(a))+'" y1="'+(55+34*Math.sin(a))+'" x2="'+(70+44*Math.cos(a))+'" y2="'+(55+44*Math.sin(a))+'" style="stroke:#f2c230;stroke-width:3;stroke-linecap:round"/>'}
+  s+=sx(70,118,"Full sun",12,600)+'<rect x="20" y="130" width="360" height="52" style="fill:#7a5a3a;opacity:.55"/><rect x="20" y="182" width="360" height="62" style="fill:#a98a62;opacity:.5"/>'
+  +pl(200,130,95)+'<g style="stroke:var(--g);stroke-width:2;fill:none"><path d="M200 130 L200 215"/><path d="M200 150 L170 190"/><path d="M200 150 L232 195"/><path d="M200 175 L182 225"/></g>'
+  +sx(30,150,"Topsoil: loose and fertile",12,600,"start").replace('fill:var(--ink)','fill:#fff')+sx(30,205,"Subsoil: no hard pan",12,600,"start")
+  +'<line x1="20" y1="262" x2="380" y2="262" style="stroke:#3b82c4;stroke-width:3;stroke-dasharray:8 6"/>'+sx(200,282,"Water table: well below the roots",12,600)
+  +sx(530,40,"Soil pH",15,700)+'<defs><linearGradient id="phg"><stop offset="0" stop-color="hsl(10,75%,50%)"/><stop offset=".5" stop-color="hsl(140,60%,45%)"/><stop offset="1" stop-color="hsl(220,70%,55%)"/></linearGradient></defs><rect x="410" y="60" width="240" height="22" rx="11" style="fill:url(#phg)"/>'
+  +'<rect x="506" y="54" width="86" height="34" rx="8" style="fill:none;stroke:var(--ink);stroke-width:3"/>'+sx(410,104,"4 acid",12,400,"start")+sx(650,104,"9 alkaline",12,400,"end")+sx(549,122,"aim for 6.0 to 7.5",13,700)
+  +sx(530,170,"Before planting:",14,700)+sx(430,196,"1. Take a soil sample",13,400,"start")+sx(430,220,"2. Send it to a laboratory",13,400,"start")+sx(430,244,"3. Add lime and fertiliser to the result",13,400,"start")+sx(430,268,"4. Prepare a fine, firm, level seedbed",13,400,"start");
+  return{vb:"0 0 700 300",svg:s}},
+ plant:function(){var s='<rect x="20" y="120" width="320" height="140" style="fill:#7a5a3a;opacity:.5"/><line x1="20" y1="120" x2="340" y2="120" style="stroke:var(--ink);stroke-width:2"/>'
+  +'<ellipse cx="140" cy="165" rx="9" ry="6" style="fill:#c9a86a;stroke:#6b4f1d"/><line x1="176" y1="120" x2="176" y2="165" style="stroke:var(--ink);stroke-width:2"/><line x1="140" y1="165" x2="176" y2="165" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3"/>'+sx(186,148,"1 to 3 cm",13,700,"start")
+  +pl(260,120,46)+sx(280,104,"seedling",12,400,"start")+sx(180,282,"Seed 1 to 3 cm deep, rolled firm",13,600)
+  +sx(520,24,"Fibre crop: narrow rows 15 to 20 cm",13,700)+'<rect x="370" y="34" width="310" height="92" rx="6" style="fill:var(--gl)"/>';
+  for(var i=0;i<20;i++)s+='<line x1="'+(378+i*15.5)+'" y1="40" x2="'+(378+i*15.5)+'" y2="120" style="stroke:var(--g2);stroke-width:4;stroke-dasharray:1 6;stroke-linecap:round"/>';
+  s+=sx(520,160,"Grain crop: wider rows 30 to 50 cm",13,700)+'<rect x="370" y="170" width="310" height="92" rx="6" style="fill:var(--gl)"/>';
+  for(i=0;i<7;i++)s+='<line x1="'+(392+i*44)+'" y1="176" x2="'+(392+i*44)+'" y2="256" style="stroke:var(--g2);stroke-width:5;stroke-dasharray:1 12;stroke-linecap:round"/>';
+  s+=sx(520,284,"Dense stand = tall, thin stems with few branches",12);return{vb:"0 0 700 300",svg:s}},
+ water:function(){var v=[1,1.6,5,3.5,1.5],n=["Emergence","Seedling","Rapid growth","Flowering","Seed ripening"],s='<line x1="60" y1="210" x2="680" y2="210" style="stroke:var(--line);stroke-width:2"/>'+sx(24,120,"Water need",12,600).replace('text-anchor="middle"','text-anchor="middle" transform="rotate(-90 24 120)"');
+  v.forEach(function(h,i){var x=90+i*118,hh=h/5*150;s+='<rect x="'+x+'" y="'+(210-hh)+'" width="80" height="'+hh+'" rx="6" style="fill:'+(h===5?"#3b82c4":"var(--g2)")+'"/>'+sx(x+40,230,n[i],12,600)});
+  s+=sx(370,258,"Relative need by stage (not litres). Peak: weeks 4 to 10. Never let water stand on the field.",12);return{vb:"0 0 700 270",svg:s}},
+ scout:function(){var pts=[[90,50],[150,200],[240,50],[330,200],[390,50]],s='<rect x="60" y="30" width="360" height="190" rx="6" style="fill:var(--gl);stroke:var(--g2);stroke-width:2"/><polyline points="'+pts.map(function(p){return p.join(",")}).join(" ")+'" style="fill:none;stroke:var(--g);stroke-width:3;stroke-dasharray:8 6"/>';
+  pts.forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" style="fill:var(--g);"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="14" style="fill:var(--card);font-weight:700">'+(i+1)+'</text>'});
+  s+=sx(240,248,"Walk a W across the field",13,700)+sx(450,50,"At each stop, check about 10 plants:",13,700,"start")+sx(450,78,"• chewed leaves or cut seedlings",13,400,"start")+sx(450,100,"• sticky, curled or speckled leaves",13,400,"start")+sx(450,122,"• grey mould in dense, damp crops",13,400,"start")+sx(450,144,"• yellow or wilting patches",13,400,"start")+sx(450,166,"• weeds, and where they are",13,400,"start")+sx(450,200,"Write down what you find and where.",13,700,"start");
+  return{vb:"0 0 700 262",svg:s}},
+ stages:function(){var g=205,s='<line x1="10" y1="'+g+'" x2="690" y2="'+g+'" style="stroke:var(--line);stroke-width:3"/>';
+  [[70,14,"","Emergence","Days 3 to 10"],[210,38,"","Seedling","Weeks 2 to 4"],[350,125,"","Rapid growth","Weeks 4 to 10"],[490,165,"f","Flowering","Weeks 10 to 14"],[630,170,"s","Seed set","Weeks 14 to 20"]].forEach(function(t){s+=pl(t[0],g,t[1],t[2])+sx(t[0],g+22,t[3],13,700)+sx(t[0],g+40,t[4],12)});
+  s+=sx(490,-12,"Fibre harvest window",12,700)+'<line x1="490" y1="-4" x2="490" y2="'+(g-165-18)+'" style="stroke:var(--ink);stroke-width:1.5"/>'+sx(630,-12,"Grain harvest",12,700)+'<line x1="630" y1="-4" x2="630" y2="'+(g-170-18)+'" style="stroke:var(--ink);stroke-width:1.5"/>'+sx(350,262,"Timing varies with cultivar, sowing date and weather.",12);
+  return{vb:"0 -34 700 306",svg:s}},
+ harvest:function(){var s="";for(var i=0;i<4;i++){s+='<line x1="30" y1="'+(22+i*16)+'" x2="670" y2="'+(22+i*16)+'" style="stroke:#b9975b;stroke-width:9;stroke-linecap:round;opacity:.85"/>'}
+  s+=sx(350,100,"Cut stalks lie in swaths in the field while they ret",12,600)+flow([["Cut and lay","in swaths"],["Ret in the field","2 to 4 weeks"],["Bale when dry","15% moisture or less"],["Store off the","ground, covered"]],118);return{vb:"0 0 698 200",svg:s}},
+ stalk:function(){var s='<circle cx="170" cy="150" r="112" style="fill:#b9975b"/><circle cx="170" cy="150" r="84" style="fill:#ead9aa"/><circle cx="170" cy="150" r="24" style="fill:var(--card);stroke:#a58a4f;stroke-width:2"/>';
+  for(var i=0;i<28;i++){var a=i*Math.PI*2/28;s+='<line x1="'+(170+88*Math.cos(a))+'" y1="'+(150+88*Math.sin(a))+'" x2="'+(170+108*Math.cos(a))+'" y2="'+(150+108*Math.sin(a))+'" style="stroke:#8a6d34;stroke-width:2"/>'}
+  s+='<path d="M250 80 L330 60" style="stroke:var(--ink);stroke-width:1.5"/>'+sx(336,58,"Bast fibre (outer layer)",13,700,"start")+sx(336,76,"long, strong fibres",12,400,"start")+sx(336,98,"→ Textiles and industrial fibre",12,600,"start")
+  +'<path d="M205 150 L330 160" style="stroke:var(--ink);stroke-width:1.5"/>'+sx(336,158,"Hurd (woody core)",13,700,"start")+sx(336,176,"short, light, absorbent pieces",12,400,"start")+sx(336,198,"→ Hempcrete and paper pulp",12,600,"start")
+  +'<path d="M170 150 L250 250" style="stroke:var(--ink);stroke-width:1.5"/>'+sx(256,254,"Hollow centre",13,700,"start")+sx(170,290,"Cross-section of a hemp stalk",12,600);return{vb:"0 0 700 300",svg:s}}};
+var CRS=[
+{title:"Outdoor Hemp 1: Start Right",blurb:"Rules, site and soil, seed and planting for fibre and dual-purpose crops.",lessons:[
+ {id:"1-1",t:"Rules first",fig:"rules",alt:"Four steps: permits and approvals, certified low-THC seed only, plant on the permitted site, then test, record and report.",
+  text:["Industrial hemp is a regulated crop. Before you plant, find out which permits and approvals apply to you. In South Africa this involves the national Department of Agriculture and the health regulator SAHPRA, and the rules have been changing, so always check the current requirements.","Use only certified low-THC seed from a legal supplier. Keep the invoice and the seed certificate, because an inspector or a buyer may ask to see them.","Know your THC limit. This app checks batches against 0.200%, but the limit in your permit is the one that counts."],
+  key:["No permit, no planting.","Certified low-THC seed only, with the paperwork kept.","Write everything down: planting, tests, harvest and movements. The ledger in this app does that for you."],
+  task:"On the Company & Work Log tab, add your section with its size and location, so every record has a place."},
+ {id:"1-2",t:"Choose the site and test the soil",fig:"soil",alt:"Cross-section showing sun, loose topsoil, subsoil without a hard pan, a deep water table, and a pH scale with 6.0 to 7.5 marked.",
+  text:["Hemp grows best in full sun on deep, well-drained, fertile loam. Avoid land that floods, sets hard after rain, is very sandy and poor, or is salty.","Aim for a soil pH of about 6.0 to 7.5. Take a soil sample before you plant and send it to a laboratory. The result tells you how much lime and fertiliser you need.","Check what grew there last season, because rotating crops reduces disease. Prepare a fine, firm and level seedbed. The seeds are small and need good contact with moist soil."],
+  key:["Full sun, deep soil, good drainage.","pH about 6.0 to 7.5.","Soil test first, fertiliser second."],
+  task:"Record the soil test in the work log (activity: Soil test) and name the section."},
+ {id:"1-3",t:"Seed and planting",fig:"plant",alt:"A seed planted 1 to 3 cm deep, and two top views: narrow rows 15 to 20 cm apart for fibre, wider rows 30 to 50 cm apart for grain.",
+  text:["Sow when the soil has warmed to about 10°C or more and frost is no longer a risk. In many parts of South Africa that means spring to early summer, but your local trial results should decide the date.","For a fibre crop, sow thickly in narrow rows about 15 to 20 cm apart. Typical seed rates are around 40 to 80 kg per hectare. A dense stand gives tall, thin stems with little branching. For a grain crop, use wider rows (about 30 to 50 cm) and roughly 20 to 40 kg per hectare. A dual-purpose crop sits between the two.","Sow 1 to 3 cm deep and roll the soil afterwards. Seedlings usually appear within 3 to 10 days. These are typical ranges from trials elsewhere, so test them on a small block first."],
+  key:["Warm soil and no frost.","Fibre: narrow rows and a dense stand.","Shallow: 1 to 3 cm."],
+  task:"Record planting in the work log (activity: Planting). Put the section, the cultivar and the seed rate in the notes."}]},
+{title:"Outdoor Hemp 2: Grow and Protect",blurb:"Feeding and water, weeds, pests and disease, and the growth stages.",lessons:[
+ {id:"2-1",t:"Feeding and water",fig:"water",alt:"Bar chart of relative water need: low at emergence and seedling, highest during rapid growth, moderate at flowering, low at seed ripening.",
+  text:["Let your soil test guide the fertiliser. A fibre crop often needs about 60 to 120 kg of nitrogen per hectare, depending on the soil and your yield target, plus phosphorus and potassium where the test says they are low. Splitting the nitrogen into two applications loses less to leaching. Confirm all rates with your agronomist.","Water matters most while the crop establishes and during rapid growth, roughly weeks 4 to 10. Hemp roots go deep, so water thoroughly and less often rather than a little every day. Never let water stand on the field, because waterlogged roots rot.","Too much nitrogen late in the season gives soft growth and does not improve the fibre."],
+  key:["The soil test sets the fertiliser plan.","Keep moisture steady in weeks 4 to 10.","No standing water."],
+  task:"Log irrigation and fertiliser in the work log (activities: Irrigation, Fertiliser) so timing and costs are on record."},
+ {id:"2-2",t:"Weeds, pests and disease",fig:"scout",alt:"A field with a W-shaped walking path and five numbered stops, with a checklist of what to look for at each stop.",
+  text:["Weeds compete most in the first 3 to 5 weeks. A stale seedbed helps a lot: let the weeds germinate, then remove them just before sowing. Once the crop closes its canopy it shades most weeds out. Use only herbicides that are legally registered for the crop, and follow the label.","Walk the field once a week in a W pattern, stopping at five or more spots and checking about ten plants at each. Look for chewed leaves or cut seedlings (caterpillars, cutworms), sticky or curled leaves (aphids, mites), grasshopper damage, grey mould in dense and damp crops, and yellowing or wilting patches (root rots in wet soil).","Record what you find and where. Act early, start with the gentlest control, and only use products that are registered and allowed under your permit."],
+  key:["Control weeds in the first 5 weeks.","Scout every week in a W pattern.","Record every finding."],
+  task:"After each walk, add a work-log entry (activity: Pest scouting) with the section and what you saw."},
+ {id:"2-3",t:"Growth stages",fig:"stages",alt:"Five plants from a tiny sprout to a tall flowering and seeding crop, with the fibre harvest window at flowering and the grain harvest at seed set.",
+  text:["Emergence takes 3 to 10 days. Seedlings are small and slow for the first 2 to 4 weeks, so protect them from weeds, birds and pests.","Then comes rapid growth. A healthy crop can add several centimetres a day and reach 2 to 4 metres. This is when it needs the most water and nutrients.","Flowering starts as the days get shorter. A fibre crop is usually cut at early to full flowering. If you want seed, the crop carries on to seed set and ripening. Timings differ by cultivar, sowing date and weather, so keep notes for your own fields."],
+  key:["A slow start, then very fast growth.","Flowering starts as the days shorten.","Fibre and grain have different harvest times."],
+  task:"Walk one section and write down its growth stage in a work-log note."}]},
+{title:"Outdoor Hemp 3: Harvest to Product",blurb:"THC testing, harvest, retting, baling, and how a stalk becomes four products.",lessons:[
+ {id:"3-1",t:"Harvest timing and the THC test",fig:"test",alt:"Four steps: plan sampling with your lab, the lab tests the samples, the certificate shows below the limit, then record it and cut and move the crop.",
+  text:["Choose the harvest time by what you are growing. Fibre is usually cut at early to full flowering, often 3 to 4 months after sowing. Grain is harvested when most seeds, about 70 to 80%, are ripe and hard. A dual-purpose crop is a compromise between the two.","Before you harvest, your permit or your buyer may require a laboratory THC test on samples from the crop. Use an accredited laboratory, follow its sampling instructions, and do not harvest or move the crop until you have the result you need.","Record the result in the Farm tab. A batch above the limit is blocked from token minting, and you must follow your regulator's instructions for it."],
+  key:["Fibre at flowering; grain when the seed is ripe.","Test with an accredited lab before harvest.","Do not move a crop that has not passed."],
+  task:"Log a harvest batch on the Farm tab with the lab THC result and the names of the harvester and the tester."},
+ {id:"3-2",t:"Harvest, retting and baling",fig:"harvest",alt:"Cut stalks lying in swaths, then four steps: cut and lay in swaths, ret in the field for 2 to 4 weeks, bale when dry, store off the ground and covered.",
+  text:["For fibre, cut the crop with a mower or cutter bar and lay the stalks in swaths. Leave them in the field to ret for about 2 to 4 weeks. Dew and moisture loosen the fibre from the woody core. Turn the swaths once or twice for even retting. The fibre is ready when it peels away from the stalk easily.","Bale only when the stalks are dry, at about 15% moisture or less. Wet bales heat up, go mouldy and lose value. Store bales off the ground and under cover.","For grain, harvest with a combine fitted with a suitable header and dry the seed to about 9 to 12% moisture before storage. Safety: hemp fibre wraps around shafts and bearings, so always stop and switch off the machine before you clear it."],
+  key:["Ret in the field for 2 to 4 weeks.","Bale dry: about 15% moisture or less.","Stop the machine before clearing fibre."],
+  task:"Tag every bale with its batch code, so each one can get a QR passport in the app."},
+ {id:"3-3",t:"From field to product",fig:"stalk",alt:"Cross-section of a hemp stalk: an outer layer of bast fibre, a woody hurd core and a hollow centre, with the products each part is used for.",
+  text:["A hemp stalk has two main parts. The outer layer holds long, strong bast fibre. Inside is a woody core called hurd or shiv.","A decorticator machine separates the two. Bast fibre goes to textiles and to industrial uses such as composites. Hurd goes to hempcrete building material and to paper pulp. In this app's model, about 30% of the raw biomass becomes bast fibre and about 55% becomes hurd, with the rest as dust and foliage. Replace those assumptions with your own measured yields.","Every batch keeps its identity through processing. The ledger and the QR passport show where it was grown, who harvested and tested it, and its THC result."],
+  key:["Bast fibre: textiles and industrial fibre.","Hurd: hempcrete and paper.","Measure your real yields and replace the sample ratios."],
+  task:"Open the 4-Vertical Supply Chain tab and see how each batch splits into the four products."}]}];
+var LS=ld("lessons",{}),CI=0,LI=0;
+function cprog(c){var d=0;c.lessons.forEach(function(l){if(LS[l.id])d++});return d}
+function renderCourses(){$("crsl").innerHTML=CRS.map(function(c,i){var d=cprog(c),n=c.lessons.length;return '<div class="card"><b>'+esc(c.title)+'</b><div class="s" style="margin:4px 0 8px">'+esc(c.blurb)+'</div><div class="bar"><i style="width:'+Math.round(d/n*100)+'%"></i></div><div class="s">'+d+' of '+n+' lessons done</div><button class="btn crso" data-c="'+i+'" style="margin-top:10px">'+(d===n?"Review course":d?"Continue":"Start course")+'</button></div>'}).join("")}
+function renderLesson(){var c=CRS[CI],l=c.lessons[LI],f=FIG[l.fig]();
+ $("crst").textContent=c.title;
+ $("crsn").innerHTML=c.lessons.map(function(x,i){return '<button class="btn crsl" data-l="'+i+'" style="margin:0 6px 6px 0;padding:6px 12px;'+(i===LI?'':'background:var(--gl);color:var(--ink)')+'">'+(LS[x.id]?"✓ ":"")+(i+1)+'</button>'}).join("");
+ $("crsb").innerHTML='<h2>'+esc(l.t)+'</h2><figure style="margin:0 0 12px"><div class="figw"><svg class="ch" viewBox="'+f.vb+'" role="img" aria-label="'+esc(l.alt)+'">'+f.svg+'</svg></div><figcaption class="s">'+esc(l.alt)+'</figcaption></figure>'+l.text.map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+'<div class="card" style="background:var(--gl)"><b>Key points</b><ul style="margin:6px 0 0;padding-left:20px">'+l.key.map(function(k){return '<li>'+esc(k)+'</li>'}).join("")+'</ul></div><div class="msg ok" style="display:block;margin-top:12px"><b>Do this on your farm:</b> '+esc(l.task)+'</div>';
+ $("crsd").textContent=LS[l.id]?"Mark as not done":"Mark lesson complete";$("crsp").disabled=LI===0;$("crsx").disabled=LI===c.lessons.length-1;$("crso").scrollTop=0}
+function openCourse(i,j){CI=i;LI=j||0;$("crso").hidden=false;renderLesson()}
+$("crsl").addEventListener("click",function(e){var b=e.target.closest(".crso");if(!b)return;var i=+b.dataset.c,first=CRS[i].lessons.findIndex(function(l){return !LS[l.id]});openCourse(i,first<0?0:first)});
+$("crsn").addEventListener("click",function(e){var b=e.target.closest(".crsl");if(!b)return;LI=+b.dataset.l;renderLesson()});
+$("crsp").onclick=function(){LI--;renderLesson()};$("crsx").onclick=function(){LI++;renderLesson()};
+$("crsd").onclick=function(){var id=CRS[CI].lessons[LI].id;if(LS[id])delete LS[id];else LS[id]=1;sv("lessons",LS);renderLesson();renderCourses()};
+$("crsc").onclick=function(){$("crso").hidden=true};
+$("crso").addEventListener("click",function(e){if(e.target===$("crso"))$("crso").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("crso").hidden=true});
+renderCourses();
+/* QR code generator: Copyright (c) 2009 Kazuhiko Arase, MIT licence (http://www.opensource.org/licenses/mit-license.php). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. */
+var QRLIB=(function(){var D={},C={};function R(n){n=n.replace("./","");if(!C[n]){var m={exports:{}};C[n]=m;D[n](m,m.exports,R)}return C[n].exports}
+D["QRMode"]=function(module,exports,require){module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+D["QRErrorCorrectLevel"]=function(module,exports,require){module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+D["QRMaskPattern"]=function(module,exports,require){module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+D["QRMath"]=function(module,exports,require){var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+D["QRPolynomial"]=function(module,exports,require){var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+D["QR8bitByte"]=function(module,exports,require){var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+D["QRBitBuffer"]=function(module,exports,require){function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+D["QRRSBlock"]=function(module,exports,require){var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+D["QRUtil"]=function(module,exports,require){var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+D["index"]=function(module,exports,require){
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+return{QRCode:R("index"),LEVEL:R("QRErrorCorrectLevel")}})();
+function qrSvg(text,px){var q=new QRLIB.QRCode(-1,QRLIB.LEVEL.M);q.addData(text);q.make();var n=q.getModuleCount(),p="",r,c,m=2;for(r=0;r<n;r++)for(c=0;c<n;c++)if(q.isDark(r,c))p+="M"+(c+m)+" "+(r+m)+"h1v1h-1z";return '<svg viewBox="0 0 '+(n+2*m)+" "+(n+2*m)+'" width="'+px+'" height="'+px+'" role="img" aria-label="QR code" shape-rendering="crispEdges" style="background:#fff;border-radius:6px"><path d="'+p+'" fill="#000"/></svg>'}
+/* ---------- wallet (watch-only: no private keys ever enter this app) ---------- */
+var WA=ld("wallet",{}),W={prices:null,bal:{},nfts:[],err:"",ts:"",busy:false,at:0},WNET=ld("wnet","main");
+var WSAMPLE={zar:12500,zaru:2500,btc:0.0123,hbar:1850,algo:420,prices:{btc:1500000,hbar:2.5,algo:2.2}};
+var WN={main:{hedera:"https://mainnet.mirrornode.hedera.com",algo:"https://mainnet-api.algonode.cloud",btc:"https://blockstream.info/api",sol:"https://api.mainnet-beta.solana.com"},
+ test:{hedera:"https://testnet.mirrornode.hedera.com",algo:"https://testnet-api.algonode.cloud",btc:"https://blockstream.info/testnet/api",sol:"https://api.devnet.solana.com"}};
+var WR={btc:/^(bc1|tb1)[a-z0-9]{20,90}$|^[13mn2][a-km-zA-HJ-NP-Z1-9]{25,39}$/i,hbar:/^0\.0\.\d{1,12}$/,algo:/^[A-Z2-7]{58}$/,sol:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/,zaru:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/};
+var WI=[["zar","ZAR","Rand cash","R"],["zaru","ZARU","Rand stablecoin","Z"],["btc","BTC","Bitcoin","₿"],["hbar","HBAR","Hedera","ℏ"],["algo","ALGO","Algorand","A"]];
+var RW={zaru:"This is your Solana address, because ZARU runs on Solana. Send only Solana-network assets here, and check the token with its issuer first.",btc:"Send only Bitcoin (BTC) on the Bitcoin network to this address.",hbar:"Send only HBAR or Hedera tokens to this account. To receive a token or NFT, the account must first associate with it in your wallet app.",algo:"Send only ALGO or Algorand assets to this address. To receive an asset or NFT, the account must first opt in to it in your wallet app."};
+function wsample(){return !WA.btc&&!WA.hbar&&!WA.algo&&!(WA.sol&&WA.zaru)&&!WA.zar}
+function zr(n){return "R "+Math.round(n).toLocaleString("en-ZA")}
+function wbal(k){if(wsample())return WSAMPLE[k];if(k==="zar")return WA.zar?+WA.zar:null;return W.bal[k]==null?null:W.bal[k]}
+function wprice(k){if(k==="zar"||k==="zaru")return 1;var p=wsample()?WSAMPLE.prices:W.prices;return p&&p[k]!=null?p[k]:null}
+function addrFor(k){return k==="zaru"?WA.sol:k==="zar"?"":WA[k]}
+function renderWallet(){
+ var smp=wsample(),tot=0,any=false;
+ $("wlassets").innerHTML=WI.map(function(a){var k=a[0],b=wbal(k),p=wprice(k),v=(b!=null&&p!=null)?b*p:null,ad=addrFor(k);if(v!=null){tot+=v;any=true}
+  var bs=b==null?"–":(k==="btc"?b.toFixed(8):k==="zar"?zr(b):b.toLocaleString("en-ZA",{maximumFractionDigits:2}));
+  return '<div class="card wca"><div class="wic">'+a[3]+'</div><div style="flex:1;min-width:0"><b>'+a[2]+'</b> <span class="s">'+a[1]+'</span><div class="s mono" style="overflow:hidden;text-overflow:ellipsis">'+(k==="zar"?"You enter your bank balance yourself":ad?esc(ad.slice(0,8)+"…"+ad.slice(-6)):"No address added")+'</div></div><div style="text-align:right"><div><b>'+(k==="zar"?bs:bs+" "+a[1])+'</b></div><div class="s">'+(v==null?"–":zr(v))+'</div>'+(ad?'<button class="btn rcvb" data-k="'+k+'" style="margin:6px 0 0;padding:5px 12px">Receive</button>':'')+'</div></div>'}).join("");
+ $("wltot").textContent=any?zr(tot):"–";
+ $("wlnote").textContent=smp?"Sample figures. Add your own addresses below to see your real balances.":(W.busy?"Loading…":(W.err||(W.ts?"Updated "+W.ts+". ZARU is valued at R1 each (its 1:1 peg).":"")));
+ var tiles=[];
+ Object.keys(tok).forEach(function(key){var t=tok[key];if(["minted","sent","offered"].indexOf(t.status)<0)return;var bid=key.split("|")[0];tiles.push({n:"TAIM passport "+bid,c:t.chain,sub:t.status==="minted"?(t.sim?"Simulated, not on a blockchain":"Held by the TAIM issuing account"):(t.status==="offered"?"Offer made to ":"Sent to ")+shortA(t.sent_to),link:t.sim?"":tlink(t),send:t.status==="minted"&&!(API&&!(me&&me.role==="owner")),id:bid,view:true,art:nftArt(fpOf(bid),batches.filter(function(x){return x.id===bid})[0],t.chain,110)})});
+ if(!smp)W.nfts.forEach(function(n){tiles.push(n)});
+ $("wlnfts").innerHTML=tiles.map(function(t){return '<div class="card nft">'+(t.art?'<div style="width:110px;margin:0 auto 8px">'+t.art+'</div>':'<div class="wic" style="margin:0 auto 8px;width:54px;height:54px;font-size:22px">'+esc((CN[t.c]||t.c).charAt(0))+'</div>')+'<b style="font-size:14px">'+esc(t.n)+'</b><div class="s">'+esc(CN[t.c]||t.c)+'</div><div class="s">'+esc(t.sub||"")+'</div>'+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener">View on explorer</a>':'')+(t.view||t.send?'<div style="margin-top:6px;display:flex;gap:6px;justify-content:center">'+(t.view?'<button class="btn nftb" data-id="'+esc(t.id)+'" data-ch="'+esc(t.c)+'" style="margin:0;padding:5px 12px">View</button>':'')+(t.send?'<button class="btn sndb" data-id="'+esc(t.id)+'" data-ch="'+esc(t.c)+'" style="margin:0;padding:5px 12px;background:var(--g2)">Send</button>':'')+'</div>':'')+'</div>'}).join("");
+ $("wlnftn").textContent=tiles.length?"":"No NFTs yet. Passport NFTs you mint, and NFTs at your Hedera and Algorand addresses, appear here.";
+ $("wlnet").value=WNET}
+function fillWalletForm(){$("wlb").value=WA.btc||"";$("wlh").value=WA.hbar||"";$("wla").value=WA.algo||"";$("wls").value=WA.sol||"";$("wlm").value=WA.zaru||"";$("wlr").value=WA.zar||""}
+async function jget(u){var r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+async function solRpc(N,method,params){var r=await fetch(N.sol,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:method,params:params})});if(!r.ok)throw 0;var d=await r.json();if(d.error)throw 0;return d.result}
+async function nftHedera(id,N){var d=await jget(N.hedera+"/api/v1/accounts/"+encodeURIComponent(id)+"/nfts?limit=12"),net=WNET==="main"?"mainnet":"testnet";
+ return (d.nfts||[]).map(function(x){var m="";try{m=atob(x.metadata||"")}catch(e){}return{n:/^TAIM-B-/.test(m)?"TAIM passport "+m.split("|")[0]:"NFT "+x.token_id+" #"+x.serial_number,c:"hedera",sub:"Token "+x.token_id+" · serial "+x.serial_number,link:"https://hashscan.io/"+net+"/token/"+encodeURIComponent(x.token_id)+"/"+x.serial_number}})}
+async function nftAlgo(assets,N){var out=[],net=WNET==="main"?"mainnet":"testnet",c=(assets||[]).filter(function(a){return a.amount===1}).slice(0,12);
+ await Promise.all(c.map(async function(a){try{var d=await jget(N.algo+"/v2/assets/"+a["asset-id"]),p=d.params;if(p.total===1&&p.decimals===0)out.push({n:p.name||"Asset "+a["asset-id"],c:"algorand",sub:"Asset "+a["asset-id"],link:"https://lora.algokit.io/"+net+"/asset/"+a["asset-id"]})}catch(e){}}));return out}
+async function refreshWallet(){
+ if(wsample()){renderWallet();return}
+ var N=WN[WNET],bal={},nf=[],er=[];W.busy=true;W.err="";renderWallet();
+ async function t(name,fn){try{await fn()}catch(e){er.push(name)}}
+ await Promise.all([
+  t("prices",async function(){var d=await jget("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,hedera-hashgraph,algorand&vs_currencies=zar");W.prices={btc:d.bitcoin.zar,hbar:d["hedera-hashgraph"].zar,algo:d.algorand.zar}}),
+  WA.btc&&t("Bitcoin",async function(){var d=await jget(N.btc+"/address/"+encodeURIComponent(WA.btc)),c=d.chain_stats,m=d.mempool_stats;bal.btc=(c.funded_txo_sum-c.spent_txo_sum+m.funded_txo_sum-m.spent_txo_sum)/1e8}),
+  WA.hbar&&t("Hedera",async function(){var d=await jget(N.hedera+"/api/v1/accounts/"+encodeURIComponent(WA.hbar));bal.hbar=d.balance.balance/1e8;(await nftHedera(WA.hbar,N)).forEach(function(x){nf.push(x)})}),
+  WA.algo&&t("Algorand",async function(){var d=await jget(N.algo+"/v2/accounts/"+encodeURIComponent(WA.algo));bal.algo=d.amount/1e6;(await nftAlgo(d.assets,N)).forEach(function(x){nf.push(x)})}),
+  WA.sol&&WA.zaru&&t("ZARU",async function(){var r=await solRpc(N,"getTokenAccountsByOwner",[WA.sol,{mint:WA.zaru},{encoding:"jsonParsed"}]),s=0;r.value.forEach(function(v){s+=v.account.data.parsed.info.tokenAmount.uiAmount||0});bal.zaru=s})
+ ].filter(Boolean));
+ W.bal=bal;W.nfts=nf;W.busy=false;W.at=Date.now();W.ts=new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"});
+ W.err=er.length?"Could not load: "+er.join(", ")+". "+(Object.keys(bal).length?"":"This demo page cannot reach the networks. Use the connected version, and check your internet."):"";
+ renderWallet()}
+$("wlsv").onclick=function(){var m=$("wlmsg"),f={btc:"wlb",hbar:"wlh",algo:"wla",sol:"wls",zaru:"wlm"},n={},bad="";
+ Object.keys(f).forEach(function(k){var v=$(f[k]).value.trim();if(!v)return;if(!WR[k].test(v))bad=bad||k;n[k]=v});
+ var z=$("wlr").value.trim();if(z){if(!(+z>=0))bad=bad||"zar";else n.zar=String(+z)}
+ if(bad){m.className="msg err";m.textContent="Check the "+({btc:"Bitcoin address",hbar:"Hedera account ID (like 0.0.123456)",algo:"Algorand address",sol:"Solana address",zaru:"ZARU token address",zar:"rand amount"})[bad]+".";return}
+ WA=n;sv("wallet",n);m.className="msg ok";m.textContent="Saved on this device.";W.at=0;W.bal={};W.nfts=[];refreshWallet()};
+$("wlcl").onclick=function(){if(!confirm("Remove all wallet addresses saved on this device?"))return;WA={};sv("wallet",{});fillWalletForm();W.bal={};W.nfts=[];$("wlmsg").className="msg";renderWallet()};
+$("wlnet").onchange=function(){WNET=this.value;sv("wnet",WNET);W.at=0;W.bal={};W.nfts=[];W.prices=null;refreshWallet()};
+$("wlref").onclick=function(){W.at=0;refreshWallet()};
+$("wlassets").addEventListener("click",function(e){var b=e.target.closest(".rcvb");if(!b)return;var k=b.dataset.k,a=WI.filter(function(x){return x[0]===k})[0],ad=addrFor(k);
+ $("rct").textContent="Receive "+a[1];$("rcq").innerHTML=qrSvg(ad,220);$("rca").textContent=ad;$("rcm").className="msg";$("rcw").textContent=RW[k]||"";$("rcv").hidden=false});
+$("rcx").onclick=function(){$("rcv").hidden=true};
+$("rcv").addEventListener("click",function(e){if(e.target===$("rcv"))$("rcv").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("rcv").hidden=true});
+$("rcc").onclick=async function(){var m=$("rcm");try{await navigator.clipboard.writeText($("rca").textContent);m.className="msg ok";m.textContent="Address copied."}catch(e){m.className="msg ok";m.textContent="Press and hold the address above to copy it."}};
+$("rcs").onclick=async function(){var a=$("rca").textContent,m=$("rcm");try{if(navigator.share){await navigator.share({text:a});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(a);m.className="msg ok";m.textContent="Address copied."}catch(e){m.className="msg ok";m.textContent="Press and hold the address above to copy it."}};
+document.querySelector("[data-t=wallet]").addEventListener("click",function(){renderWallet();if(Date.now()-W.at>60000)refreshWallet()});
+fillWalletForm();renderWallet();
+/* ---------- send a passport NFT ---------- */
+function shortA(a){a=String(a||"");return a.length>16?a.slice(0,8)+"…"+a.slice(-6):a}
+function sendBtn(b,ch){return '<div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn nftb" data-id="'+b.id+'" data-ch="'+ch+'" style="margin:0;padding:6px 12px">View NFT</button>'+((API&&!(me&&me.role==="owner"))?'':'<button class="btn sndb" data-id="'+b.id+'" data-ch="'+ch+'" style="margin:0;padding:6px 12px;background:var(--g2)">Send this NFT</button>')+'</div>'}
+var SADDR={hedera:/^0\.0\.\d{1,12}$/,algorand:/^[A-Z2-7]{58}$/,xrpl:/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/,stellar:/^G[A-Z2-7]{55}$/,tron:/^T[1-9A-HJ-NP-Za-km-z]{33}$/};
+var SHINT={hedera:"The recipient's Hedera account ID, like 0.0.123456. They must first associate with this token in their wallet.",algorand:"The recipient's Algorand address (58 letters and numbers). They must first opt in to this asset in their wallet.",xrpl:"The recipient's XRP Ledger address, starting with r. This makes an offer that only they can accept in their wallet.",stellar:"The recipient's Stellar address, starting with G. They must first add a trustline for this asset in their wallet.",tron:"The recipient's TRON address, starting with T. After sending, only the issuer can move this NFT."};
+var SND=null;
+function openSend(id,ch){SND={id:id,ch:ch};$("snt").textContent="Send passport NFT "+id+" on "+CN[ch];$("snh").textContent=SHINT[ch];$("sna").value="";$("snc").checked=false;$("snm").className="msg";$("snd").hidden=false}
+$("snx").onclick=function(){$("snd").hidden=true};
+$("snd").addEventListener("click",function(e){if(e.target===$("snd"))$("snd").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("snd").hidden=true});
+$("snb").onclick=async function(){var m=$("snm"),to=$("sna").value.trim();if(!SND)return;
+ if(!SADDR[SND.ch].test(to)){m.className="msg err";m.textContent="That does not look like a valid "+CN[SND.ch]+" address.";return}
+ if(!$("snc").checked){m.className="msg err";m.textContent="Tick the box to confirm you checked the address.";return}
+ var key=tkey(SND.id,SND.ch);
+ if(API){$("snb").disabled=true;m.className="msg ok";m.textContent="Sending on "+CN[SND.ch]+"… this can take up to a minute.";
+  try{var r=await api("/api/batches/"+SND.id+"/send/"+SND.ch,"POST",{to:to});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(r.status===403?"Only the account owner can send.":(typeof j.detail==="string"?j.detail:"Send failed."))}await load();$("snd").hidden=true}catch(x){m.className="msg err";m.textContent=x.message}
+  $("snb").disabled=false}
+ else{tok[key]=Object.assign({},tok[key],{status:SND.ch==="xrpl"?"offered":"sent",sent_to:to,sim:1});$("snd").hidden=true;renderQR();renderWallet()}};
+function sendClick(e){var b=e.target.closest(".sndb");if(b)openSend(b.dataset.id,b.dataset.ch)}
+$("passport").addEventListener("click",sendClick);$("wlnfts").addEventListener("click",sendClick);
+/* ---------- weather snapshots (used when live weather cannot load) ---------- */
+$("wxsn").addEventListener("click",function(e){var b=e.target.closest(".snp");if(b)snap(b.dataset.k)});
+/* ---------- NFT artwork and viewer ---------- */
+var ARTN=0,CHC={hedera:"#6a4cc2",algorand:"#22313f",xrpl:"#2b7bd6",stellar:"#12a3c7",tron:"#d6352b"};
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function f1(n){return Math.round(n*10)/10}
+function blobP(cx,cy,r,n,R){var P=[],i;for(i=0;i<n;i++){var a=i/n*6.2832,rr=r*(.55+.45*R());P.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)])}
+ function md(p,q){return f1((p[0]+q[0])/2)+" "+f1((p[1]+q[1])/2)}
+ var d="M"+md(P[n-1],P[0]);for(i=0;i<n;i++){d+="Q"+f1(P[i][0])+" "+f1(P[i][1])+" "+md(P[i],P[(i+1)%n])}return d+"Z"}
+function nftArt(hash,b,ch,px){var R=rng(parseInt(hash.slice(0,8),16)),n=++ARTN,h0=95+parseInt(hash.slice(8,10),16)%50,
+ pal=[[h0,40,16],[h0+15,48,30],[h0-30,52,42],[42+parseInt(hash.slice(10,12),16)%25,72,56],[h0+70,38,72]].map(function(c){return"hsl("+c[0]+","+c[1]+"%,"+c[2]+"%)"}),
+ L=4+parseInt(hash.slice(12,14),16)%6,k=3+parseInt(hash.slice(14,16),16)%6,s="",i,a;
+ s+='<defs><linearGradient id="ag'+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+pal[0]+'"/><stop offset="1" stop-color="'+pal[1]+'"/></linearGradient><clipPath id="ac'+n+'"><rect width="400" height="400" rx="28"/></clipPath></defs><g clip-path="url(#ac'+n+')"><rect width="400" height="400" fill="url(#ag'+n+')"/>';
+ for(i=0;i<L;i++)s+='<path d="'+blobP(60+R()*280,60+R()*280,60+R()*110,7+Math.floor(R()*4),R)+'" fill="'+pal[1+i%4]+'" opacity="'+f1(.28+R()*.35)+'"/>';
+ var pn=5+Math.floor(R()*6),cx=140+R()*120,cy=140+R()*120,ps=.6+R()*.5;
+ for(i=0;i<pn;i++){a=i*360/pn+R()*8;s+='<path d="M0 0C22 -30 22 -72 0 -104C-22 -72 -22 -30 0 0Z" transform="translate('+f1(cx)+' '+f1(cy)+') rotate('+f1(a)+') scale('+f1(ps)+')" fill="'+pal[3]+'" opacity=".5"/>'}
+ for(i=0;i<k;i++)s+='<circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+(20+i*14)+'" fill="none" stroke="'+pal[4]+'" stroke-width="'+f1(.8+R()*1.2)+'" opacity=".45"/>';
+ for(i=0;i<7;i++)s+='<path d="M'+f1(R()*400)+' '+f1(R()*400)+'C'+f1(R()*400)+' '+f1(R()*400)+' '+f1(R()*400)+' '+f1(R()*400)+' '+f1(R()*400)+' '+f1(R()*400)+'" fill="none" stroke="#fff" stroke-width="1.4" opacity=".22"/>';
+ for(i=0;i<22;i++)s+='<circle cx="'+f1(R()*400)+'" cy="'+f1(R()*400)+'" r="'+f1(1.5+R()*4)+'" fill="'+pal[3]+'" opacity=".7"/>';
+ s+='</g><rect x="1.5" y="1.5" width="397" height="397" rx="27" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>';
+ if(ch)s+='<circle cx="360" cy="360" r="20" fill="#fff" fill-opacity=".92" stroke="'+(CHC[ch]||"#444")+'" stroke-width="5"/><text x="360" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="'+(CHC[ch]||"#444")+'">'+esc((CN[ch]||"?").charAt(0))+'</text>';
+ s+='<text x="22" y="380" font-size="14" fill="#fff" fill-opacity=".9" font-family="monospace">'+esc((b&&b.id)||"")+'</text>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="'+px+'" height="'+px+'" role="img" aria-label="Abstract artwork for '+esc((b&&b.id)||"batch")+'">'+s+'</svg>'}
+function fpOf(id){var e=ledger.filter(function(x){return x.batch===id})[0];return e?e.hash:hash(id)}
+function artPreview(b){return '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div style="width:84px;flex:none">'+nftArt(fpOf(b.id),b,"",84)+'</div><div class="s">Preview of the artwork. It is drawn from this batch\'s ledger fingerprint. After minting, tap View NFT for the full picture and details.</div></div>'}
+function viewBtn(b,ch){return '<div style="margin-top:6px"><button class="btn nftb" data-id="'+b.id+'" data-ch="'+ch+'" style="margin:0;padding:6px 12px">View NFT</button></div>'}
+var NV=null;
+function openNft(id,ch){var b=batches.filter(function(x){return x.id===id})[0];if(!b)return;var h=fpOf(id),t=tstat(b,ch);NV={id:id,ch:ch,hash:h,svg:nftArt(h,b,ch,400)};
+ function row(k,v){return '<div class="nvr"><span class="s">'+k+'</span><span style="text-align:right">'+v+'</span></div>'}
+ $("nvt").textContent="NFT · "+id+" on "+CN[ch];
+ $("nva").innerHTML=NV.svg.replace('width="400" height="400"','style="width:100%;height:auto;border-radius:16px"');
+ $("nvi").innerHTML='<h2 style="margin-top:4px">On the blockchain (public)</h2>'+row("Network",esc(CN[ch])+(t.net?" · "+esc(t.net):""))+row("Token",t.token?tdesc(ch,t):"–")+row("Status",tpill(t.status)+(t.sent_to?' <span class="s">to '+esc(shortA(t.sent_to))+'</span>':''))
+  +(t.tx&&!t.sim?row("Transaction",'<a href="'+esc(tlink(t))+'" target="_blank" rel="noopener">'+esc(shortA(t.tx))+'</a>'):"")+(t.minted_at?row("Minted",esc(when(t.minted_at))):"")+row("Ledger fingerprint",'<span class="mono" style="word-break:break-all">'+esc(h)+'</span>')
+  +row("Picture for wallets",t.image_url?'<a href="'+esc(t.image_url)+'" target="_blank" rel="noopener">picture</a> · <a href="'+esc(t.meta_url)+'" target="_blank" rel="noopener">data</a>':(API?"Not published yet":"Needs the server version"))+(t.sim?'<div class="s" style="margin-top:6px">Simulated in demo mode: nothing was written to a blockchain.</div>':"")
+  +'<h2>Private details (your team only, not on the blockchain)</h2>'+row("Section",esc(b.plot))+row("Cultivar",esc(b.cult))+row("Harvested",esc(b.harv))+row("Weight",fmt(b.kg)+" kg")+row("THC",b.thc.toFixed(3)+"% (limit 0.200%)")+row("Harvested by",esc(b.by||"–"))+row("Tested by",esc(b.tby||"–"));
+ $("nvm").className="msg";
+ var live=["minted","sent","offered"].indexOf(t.status)>-1&&!t.sim,canPub=API&&me&&me.role==="owner"&&live&&!t.meta_url&&["algorand","stellar","tron"].indexOf(ch)>-1;
+ $("nvp").hidden=!canPub;$("nvpn").textContent=(API&&live&&!t.meta_url&&!canPub&&(ch==="hedera"||ch==="xrpl"))?"This passport was minted before artwork hosting, and its data cannot be changed on "+CN[ch]+". New passports minted now will show their picture in wallets.":"";
+ $("nftv").hidden=false}
+function nftClick(e){var b=e.target.closest(".nftb");if(b)openNft(b.dataset.id,b.dataset.ch)}
+$("passport").addEventListener("click",nftClick);$("wlnfts").addEventListener("click",nftClick);
+$("nvx").onclick=function(){$("nftv").hidden=true};
+$("nftv").addEventListener("click",function(e){if(e.target===$("nftv"))$("nftv").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("nftv").hidden=true});
+$("nvc").onclick=async function(){var m=$("nvm");try{await navigator.clipboard.writeText(NV.hash);m.className="msg ok";m.textContent="Fingerprint copied."}catch(e){m.className="msg ok";m.textContent="Press and hold the fingerprint to copy it."}};
+$("nvd").onclick=function(){var m=$("nvm");try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([NV.svg],{type:"image/svg+xml"}));a.download=NV.id+"-"+NV.ch+".svg";document.body.appendChild(a);a.click();a.remove();m.className="msg ok";m.textContent="Artwork saved as a picture file (SVG)."}catch(e){m.className="msg err";m.textContent="Saving is blocked here. Open the app from its own web address to save the artwork."}};
+$("nvs").onclick=async function(){var m=$("nvm"),txt="TAIM passport NFT "+NV.id+" on "+CN[NV.ch]+". Ledger fingerprint: "+NV.hash;try{if(navigator.share){await navigator.share({title:"TAIM passport NFT",text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(txt);m.className="msg ok";m.textContent="Copied. Paste it into WhatsApp, Instagram or Facebook."}catch(e){m.className="msg ok";m.textContent="Copy this: "+txt}};
+/* ---------- phone-to-phone calls (WebRTC: the sound and picture go straight between the phones) ---------- */
+var CALL=null,callPoll=null,RINGC=null,PCFG={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
+async function iceCfg(){if(API){try{var r=await api("/api/ice");if(r.ok)return await r.json()}catch(e){}}return PCFG}
+function gathered(pc){return new Promise(function(res){if(pc.iceGatheringState==="complete")return res();var t=setTimeout(res,5000);pc.addEventListener("icegatheringstatechange",function f(){if(pc.iceGatheringState==="complete"){clearTimeout(t);pc.removeEventListener("icegatheringstatechange",f);res()}})})}
+async function getMedia(kind){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof RTCPeerConnection==="undefined")throw new Error("Calling needs a secure web address (https) and microphone access. It may not work inside a preview window, so open the app from its own address.");
+ try{return await navigator.mediaDevices.getUserMedia({audio:true,video:kind==="video"})}catch(e){throw new Error("The microphone"+(kind==="video"?" or camera":"")+" could not be used. Allow access and try again.")}}
+async function makePC(kind){var stream=await getMedia(kind),pc=new RTCPeerConnection(await iceCfg());stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
+ pc.ontrack=function(e){$("calr").srcObject=e.streams[0]};
+ pc.onconnectionstatechange=function(){var s=pc.connectionState;if(!CALL||CALL.pc!==pc)return;
+  if(s==="connected")callUp();else if(s==="failed")endCall("The call could not connect. Some mobile networks need a relay (TURN) server.");else if(s==="closed")endCall("Call ended");
+  else if(s==="disconnected")setTimeout(function(){if(CALL&&CALL.pc===pc&&pc.connectionState==="disconnected")endCall("Call ended")},6000)};
+ CALL={pc:pc,stream:stream,kind:kind,t0:0,id:0,timer:null};$("calp").srcObject=stream;return pc}
+function showCall(t,k){$("cal").hidden=false;$("calt").textContent=t;$("calk").textContent=k||"";var v=CALL&&CALL.kind==="video";$("calp").style.display=v?"":"none";$("calv").style.display=v?"":"none"}
+function callUp(){if(!CALL||CALL.t0)return;CALL.t0=Date.now();showCall("Connected","00:00");CALL.timer=setInterval(function(){if(!CALL)return;var s=Math.floor((Date.now()-CALL.t0)/1000);$("calk").textContent=("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)},1000)}
+function endCall(msg,skipApi){var c=CALL;clearInterval(callPoll);if(!c)return;CALL=null;clearInterval(c.timer);try{c.pc.close()}catch(e){}c.stream.getTracks().forEach(function(t){t.stop()});$("calr").srcObject=null;$("calp").srcObject=null;
+ if(c.id&&API&&!skipApi)api("/api/calls/"+c.id+"/end","POST",{}).catch(function(){});
+ if(msg){$("calt").textContent=msg;$("calk").textContent="";setTimeout(function(){if(!CALL)$("cal").hidden=true},2200)}else $("cal").hidden=true}
+$("cale").onclick=function(){endCall("Call ended")};
+$("calm").onclick=function(){if(!CALL)return;var on=true;CALL.stream.getAudioTracks().forEach(function(t){t.enabled=!t.enabled;on=t.enabled});this.textContent=on?"Mute":"Unmute"};
+$("calv").onclick=function(){if(!CALL)return;var on=true;CALL.stream.getVideoTracks().forEach(function(t){t.enabled=!t.enabled;on=t.enabled});this.textContent=on?"Camera off":"Camera on"};
+/* teammate calls: the server only passes the connection details between you, it never carries the call */
+async function ringOut(to,kind){if(CALL)return;var er=$("cerr");er.className="msg";
+ try{var pc=await makePC(kind),off=await pc.createOffer();await pc.setLocalDescription(off);await gathered(pc);showCall("Calling "+pname(String(to))+"…","Waiting for an answer");
+  var r=await api("/api/calls","POST",{to:to,kind:kind,offer:pc.localDescription.sdp});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(r.status===429?"Too many calls. Wait a minute.":(typeof j.detail==="string"?j.detail:"Could not start the call."))}
+  CALL.id=(await r.json()).id;
+  callPoll=setInterval(async function(){if(!CALL)return clearInterval(callPoll);var q=await api("/api/calls/"+CALL.id).then(function(x){return x.ok?x.json():null}).catch(function(){return null});if(!q||!CALL)return;
+   if(q.status==="active"&&q.answer&&pc.signalingState==="have-local-offer"){clearInterval(callPoll);await pc.setRemoteDescription({type:"answer",sdp:q.answer});showCall("Connecting…","")}
+   else if(["declined","missed","cancelled","ended"].indexOf(q.status)>-1)endCall(q.status==="declined"?"Call declined":q.status==="missed"?"No answer":"Call ended",true)},2000)}
+ catch(e){endCall();er.className="msg err";er.textContent=e.message}}
+$("chcall").addEventListener("click",function(e){var b=e.target.closest(".calb");if(b&&conv!=="team")ringOut(+conv,b.dataset.k)});
+async function pollCalls(){if(!API||!me||CALL||document.visibilityState!=="visible")return;try{var r=await api("/api/calls/incoming");if(!r.ok)return;var a=await r.json();if(a.length){if(!RINGC||RINGC.id!==a[0].id){RINGC=a[0];$("ringt").textContent=a[0].caller+" is calling ("+(a[0].kind==="video"?"video":"voice")+")";$("ring").hidden=false;if(navigator.vibrate)navigator.vibrate([300,200,300])}}else if(RINGC){RINGC=null;$("ring").hidden=true}}catch(e){}}
+$("ringa").onclick=async function(){var c=RINGC;$("ring").hidden=true;RINGC=null;if(!c)return;
+ try{var pc=await makePC(c.kind);await pc.setRemoteDescription({type:"offer",sdp:c.offer});var an=await pc.createAnswer();await pc.setLocalDescription(an);await gathered(pc);CALL.id=c.id;showCall("Connecting to "+c.caller+"…","");
+  var r=await api("/api/calls/"+c.id+"/answer","POST",{sdp:pc.localDescription.sdp});if(!r.ok)throw new Error("This call is no longer ringing.")}catch(e){endCall(e.message)}};
+$("ringd").onclick=function(){var c=RINGC;$("ring").hidden=true;RINGC=null;if(c)api("/api/calls/"+c.id+"/end","POST",{}).catch(function(){})};
+setInterval(pollCalls,3000);
+/* call by code: works with any phone and needs no server; you swap two codes (for example on WhatsApp) */
+var CC={role:""};
+function b64(u){var x="",i;for(i=0;i<u.length;i++)x+=String.fromCharCode(u[i]);return btoa(x)}
+async function zipS(str){var buf=await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();return b64(new Uint8Array(buf))}
+async function unzipS(t){var bin=atob(t),u=new Uint8Array(bin.length),i;for(i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}
+async function encC(d){var j=JSON.stringify(d);if(typeof CompressionStream!=="undefined")return "TAIMCALL2:"+await zipS(j);return "TAIMCALL1:"+btoa(unescape(encodeURIComponent(j)))}
+async function decC(t){t=String(t||"").replace(/\s+/g,"");try{if(t.indexOf("TAIMCALL2:")===0)return JSON.parse(await unzipS(t.slice(10)));if(t.indexOf("TAIMCALL1:")===0)return JSON.parse(decodeURIComponent(escape(atob(t.slice(10)))))}catch(e){throw new Error("That code looks cut off. Copy the whole code and try again.")}throw new Error("That is not a TAIM call code. Paste the whole code.")}
+function ccPanel(role,txt){CC.role=role;$("ccb").hidden=false;$("cct").textContent=txt;$("ccm").className="msg";$("ccow").hidden=true;$("ccin").hidden=false;$("cci").value="";$("ccgo").textContent=role==="start"?"Connect":"Make my reply code";$("ccil").textContent=role==="start"?"Paste the reply code you get back":"Paste the code you were sent"}
+$("ccs").onclick=async function(){var m=$("ccm"),kind=$("cck").value;if(CALL)return;
+ try{ccPanel("start","Making your code…");$("ccin").hidden=true;var pc=await makePC(kind),off=await pc.createOffer();await pc.setLocalDescription(off);await gathered(pc);
+  $("cco").value=await encC({t:"offer",k:kind,s:pc.localDescription.sdp});$("ccow").hidden=false;$("ccin").hidden=false;$("cct").textContent="Step 1: send this code to the person you want to call. Step 2: when they send a reply code back, paste it below and press Connect."}
+ catch(e){endCall();$("ccb").hidden=false;m.className="msg err";m.textContent=e.message}};
+$("ccj").onclick=function(){if(CALL)return;ccPanel("join","Step 1: paste the code your friend sent you. Step 2: send the reply code back to them. The call starts when they press Connect.")};
+$("ccgo").onclick=async function(){var m=$("ccm");m.className="msg";
+ try{var d=await decC($("cci").value);
+  if(CC.role==="start"){if(!CALL||d.t!=="answer")throw new Error("Paste the reply code, not your own code.");await CALL.pc.setRemoteDescription({type:"answer",sdp:d.s});m.className="msg ok";m.textContent="Connecting…"}
+  else{if(d.t!=="offer")throw new Error("That is a reply code. Paste the code you were sent first.");if(CALL)endCall();var pc=await makePC(d.k||"audio");await pc.setRemoteDescription({type:"offer",sdp:d.s});var an=await pc.createAnswer();await pc.setLocalDescription(an);await gathered(pc);
+   $("cco").value=await encC({t:"answer",s:pc.localDescription.sdp});$("ccow").hidden=false;$("ccin").hidden=true;$("cct").textContent="Send this reply code back. The call starts when they press Connect."}}
+ catch(e){m.className="msg err";m.textContent=e.message||"Could not use that code."}};
+async function shareText(txt,m){try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(txt);m.className="msg ok";m.textContent="Copied. Paste it into WhatsApp or a message."}catch(e){m.className="msg ok";m.textContent="Press and hold the code to copy it."}}
+$("ccc").onclick=async function(){var m=$("ccm");try{await navigator.clipboard.writeText($("cco").value);m.className="msg ok";m.textContent="Code copied."}catch(e){$("cco").select();m.className="msg ok";m.textContent="Selected. Press and hold, then Copy."}};
+$("ccsh").onclick=function(){shareText($("cco").value,$("ccm"))};
+/* ---------- host the artwork so wallets can show it ---------- */
+function artPng(svg,px){return new Promise(function(res,rej){var img=new Image();img.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=px;c.getContext("2d").drawImage(img,0,0,px,px);res(c.toDataURL("image/png").split(",")[1])}catch(e){rej(e)}};img.onerror=function(){rej(new Error("Could not draw the artwork."))};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
+async function publishArt(id){var b=batches.filter(function(x){return x.id===id})[0];if(!b)throw new Error("Unknown batch.");
+ var png=await artPng(nftArt(fpOf(id),b,"",640),640),r=await api("/api/nft-art","POST",{batch:id,png:png});
+ if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(r.status===403?"Only the account owner can publish artwork.":(typeof j.detail==="string"?j.detail:"Could not publish the artwork."))}return r.json()}
+$("nvp").onclick=async function(){var m=$("nvm");if(!NV)return;var id=NV.id,ch=NV.ch;this.disabled=true;m.className="msg ok";m.textContent="Publishing… this can take up to a minute.";
+ try{await publishArt(id);var r=await api("/api/batches/"+id+"/art/"+ch,"POST",{});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(typeof j.detail==="string"?j.detail:"Could not publish.")}await load();openNft(id,ch);$("nvm").className="msg ok";$("nvm").textContent="Published. Wallets can now find the picture."}
+ catch(e){m.className="msg err";m.textContent=e.message}this.disabled=false};
+(async function(){if(API){try{var r0=await api("/api/me");if(r0.status===401){showAuth();return}if(r0.ok){me=await r0.json();await enter();return}throw 0}catch(e){src="Demo data (API at "+API+" unreachable)"}}company=ld("company",company);seed();ld("batches",[]).forEach(function(x){batches.push(x)});for(var i=0;i<batches.length;i++)await addBlock(batches[i]);work=[];batches.forEach(logHarvest);
+["Reviewed the batch ledger and approved the passports","Checked THC lab results with the lab team","Inspected the harvest crews and field logistics"].forEach(function(n,i){var b=batches[(i*4+1)%12];work.push({who:"M. Masipa",section:b.plot,act:"Other",notes:n,ts:new Date(Date.parse(b.ts)+9*36e5).toISOString()})});work=work.concat(ld("work",[]));batches.filter(ok).slice(0,3).forEach(function(b,i){tok[tkey(b.id,"hedera")]={chain:"hedera",status:"minted",token:"SIMULATED",serial:i+1,tx:"simulated",sim:1};if(i===0)tok[tkey(b.id,"algorand")]={chain:"algorand",status:"minted",token:"SIMULATED",tx:"simulated",sim:1}});renderAll();demoChat()})();
+</script>
+</body>
+</html>

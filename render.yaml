@@ -1,0 +1,55 @@
+# One-click setup for Render.com (Blueprint). Plan names and free limits change, so check Render's current pricing.
+databases:
+  - name: taim-db
+    plan: free
+services:
+  - type: web
+    name: taim-agri-chain-os
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: taim-db
+          property: connectionString
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: ALLOW_SIGNUP
+        value: "1"
+      - key: HEDERA_NETWORK
+        value: testnet
+      - key: ALGORAND_NETWORK
+        value: testnet
+      - key: HEDERA_ACCOUNT_ID
+        sync: false
+      - key: HEDERA_PRIVATE_KEY
+        sync: false
+      - key: TAIM_TOKEN_ID
+        sync: false
+      - key: ALGORAND_MNEMONIC
+        sync: false
+      - key: XRPL_NETWORK
+        value: testnet
+      - key: XRPL_SEED
+        sync: false
+      - key: STELLAR_NETWORK
+        value: testnet
+      - key: STELLAR_ISSUER_SECRET
+        sync: false
+      - key: STELLAR_DISTRIBUTOR_SECRET
+        sync: false
+      - key: TRON_NETWORK
+        value: nile
+      - key: TRON_PRIVATE_KEY
+        sync: false
+      - key: TRON_CONTRACT
+        sync: false
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USER
+        sync: false
+      - key: TURN_PASS
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
