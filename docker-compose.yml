@@ -1,0 +1,10 @@
+# Local development database. Change the password before any real deployment.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: taim, POSTGRES_PASSWORD: taim, POSTGRES_DB: taim }
+    ports: ["5432:5432"]
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+volumes: { pgdata: {} }
